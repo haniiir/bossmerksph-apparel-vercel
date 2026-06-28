@@ -569,7 +569,7 @@ html[data-theme="light"] .hero-bg {
   position: absolute;
   top: 16px;
   left: 18px;
-  z-index: 3;
+  z-index: 2;
   display: grid;
   gap: 2px;
   color: var(--ink);
@@ -1280,34 +1280,4 @@ html[data-theme="light"] .mockup-display::before {
     border-radius: 18px;
   }
 }
-/* Base settings para sa mga links sa navbar niyo */
-nav ul {
-  display: flex;
-  align-items: center;
-  gap: 20px; /* Awang sa pagitan ng mga tabs */
-}
 
-nav ul li a {
-  display: inline-block;
-  text-decoration: none;
-  color: #aaaaaa; /* Default color: medyo gray kapag hindi pinindot */
-  font-weight: 500;
-  transform: translateY(0); /* Default na pwesto */
-  transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
-}
-
-/* HOVER EFFECT: Aangat at puputi kapag tinapatan ng mouse */
-nav ul li a:hover {
-  color: #ffffff; 
-  transform: translateY(-5px); /* Ito yung pag-angat na gusto mo */
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
-}
-
-/* THE STAY EFFECT (.nav-active): Kakapit at permanenteng mananatiling 
-   nakaangat at puti kahit alisin ang mouse, hangga't hindi lumilipat ng page! */
-nav ul li a.nav-active {
-  color: #ffffff !important;
-  transform: translateY(-5px) !important; /* Pinipilit nitong manatiling nakaangat */
-  font-weight: 700;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
-}

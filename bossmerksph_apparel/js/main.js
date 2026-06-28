@@ -520,22 +520,3 @@ if (quoteForm) {
   });
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Kunin ang pangalan ng kasalukuyang file mula sa URL (e.g., "products.html")
-  const currentPath = window.location.pathname.split("/").pop();
-  
-  // Hanapin ang lahat ng link sa loob ng iyong navigation bar
-  const navLinks = document.querySelectorAll("nav ul li a");
-
-  navLinks.forEach(link => {
-    // Kunin ang href attribute ng link (e.g., "products.html")
-    const linkPath = link.getAttribute("href");
-
-    // Kung nagtutugma ang URL at ang href, doon natin ipupatong ang 'nav-active' class
-    if (currentPath === linkPath || (currentPath === "" && linkPath === "index.html")) {
-      link.classList.add("nav-active");
-    } else {
-      link.classList.remove("nav-active");
-    }
-  });
-});
