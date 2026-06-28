@@ -1281,39 +1281,3 @@ html[data-theme="light"] .mockup-display::before {
   }
 }
 
-/* 1. Base style for your navigation links */
-.nav-link {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 500;
-  
-  /* Give the link some breathing room for the capsule background */
-  padding: 8px 16px; 
-  border-radius: 30px; 
-  
-  /* Pre-define a transparent border to prevent layout shifting on hover */
-  border: 1px solid transparent; 
-  
-  /* Smooth transition for all properties */
-  transition: all 0.3s ease-in-out;
-}
-
-/* 2. The Glassmorphism Hover Effect */
-.nav-link:hover {
-  /* Translucent white background */
-  background: rgba(255, 255, 255, 0.08); 
-  
-  /* The core glassmorphism effect (frosted glass blur) */
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px); /* Safari support */
-  
-  /* A sharp, glowing edge that mimics reflected light */
-  border: 1px solid rgba(255, 255, 255, 0.15); 
-  
-  /* Subtle drop shadow to lift the item off the background */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  
-  /* Optional: slightly scale up or brighten the text on hover */
-  transform: translateY(-1px);
-}
