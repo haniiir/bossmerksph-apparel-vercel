@@ -1281,3 +1281,58 @@ html[data-theme="light"] .mockup-display::before {
   }
 }
 
+/* ==========================================
+   1. BASE STYLE (DEFAULT / LIGHT MODE)
+   ========================================== */
+header nav a, .nav-link {
+  color: #555555 !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  padding: 8px 18px !important;
+  border-radius: 30px !important;
+  font-weight: 500;
+  border: 1px solid transparent !important;
+  transition: all 0.3s ease-in-out !important;
+}
+
+/* Light Mode Hover & Active State (Dark Glass) */
+header nav a:hover, header nav a.active,
+.nav-link:hover, .nav-link.active {
+  color: #000000 !important;
+  font-weight: 700 !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ==========================================
+   2. DARK MODE ADAPTATION (AUTOMATIC)
+   ========================================== */
+
+/* Bersyon A: Kung ang ginagamit ng switch mo ay class na .dark o .dark-mode */
+.dark header nav a:hover, .dark header nav a.active,
+.dark-mode header nav a:hover, .dark-mode header nav a.active,
+.dark .nav-link:hover, .dark .nav-link.active,
+.dark-mode .nav-link:hover, .dark-mode .nav-link.active {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Bersyon B: Kung ang ginagamit ng switch mo ay data-theme="dark" (Gaya sa Tailwind/Flowbite) */
+[data-theme="dark"] header nav a:hover, [data-theme="dark"] header nav a.active,
+[data-theme="dark"] .nav-link:hover, [data-theme="dark"] .nav-link.active {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+}
