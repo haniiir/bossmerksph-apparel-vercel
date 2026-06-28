@@ -53,20 +53,15 @@
           <form class="designer-panel" id="studioForm">
             <label class="form-field">
               <span>Jersey Section</span>
-              <select class="select" id="productType">
-                <option>Basketball Jerseys</option>
-                <option>Volleyball Jerseys</option>
+              <select id="jersey-section">
+                <option value="basketball">Basketball Jerseys</option>
               </select>
-            </label>
 
             <label class="form-field">
-              <span>Fabric Type</span>
+              <span>Type</span>
               <select class="select" id="fabricType">
-                <option>Dry Fit</option>
-                <option>Microfiber</option>
-                <option>Honeycomb</option>
-                <option>Lacoste</option>
-                <option>Premium Mesh</option>
+                <option>STANDARD JERSEY </option>
+                <option>REVERSIBLE JERSEY SANDO (UNISEX)</option>
               </select>
             </label>
 
@@ -135,5 +130,30 @@
     </div>
   </footer>
   <script src="js/main.js"></script>
+  <script>
+    window.onload = function() {
+        // 1. Get the parameter from the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productType = urlParams.get('product');
+
+        // 2. Target the dropdown
+        const dropdown = document.getElementById('jersey-section');
+
+        // 3. If a parameter exists, set the dropdown and update the form
+        if (productType) {
+            dropdown.value = productType;
+            
+            // Call your existing function that filters the other options
+            // Replace 'updateFormFields' with your actual function name
+            updateFormFields(productType); 
+        }
+    };
+
+    function updateFormFields(type) {
+        // This is where you write the logic to show/hide 
+        // options based on the type selected
+        console.log("Form updated for: " + type);
+    }
+</script>
 </body>
 </html>
