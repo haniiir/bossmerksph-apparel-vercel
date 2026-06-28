@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bossmerksph Apparel | Full Sublimation Services</title>
+  <meta name="description" content="Bossmerksph Apparel custom sublimation website for jerseys, polos, shirts, jackets, merchandise, mockup requests, and quotations." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>	
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand-lockup" href="index.html" aria-label="Bossmerksph Apparel Home">
+        <img class="brand-mark" src="assets/brand-logo.png" alt="Bossmerksph Apparel bulldog logo" />
+        <span class="brand-type">Bossmerksph <small>Apparel</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+		    <a href="design.html">Design Studio</a>
+		    <a href="sample.html">Sample</a>
+        <a href="process.html">Process</a>
+        <a href="quick.html">Quote</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span>â˜¼</span><i></i><span>â˜¾</span>
+        </button>
+        <a href="login.html" class="btn btn-outline">Login</a>
+      </div>
+
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu">â˜°</button>
+    </div>
+  </header>
+  <main>
+    <section class="section quote-section" id="quote">
+      <div class="container quote-grid">
+        <div>
+          <p class="section-kicker">Quick Quote</p>
+          <h2>Estimate the starting project range.</h2>
+          <p>This frontend estimator can later be connected to MySQL so every quote request appears in the admin dashboard.</p>
+          <div id="quoteResult" class="form-message"></div>
+        </div>
+        <form class="quote-form" id="quoteForm">
+          <label class="form-field">
+            <span>Product</span>
+            <select class="select" id="quoteProduct" name="quoteProduct">
+              <option>Basketball Jerseys</option>
+              <option>Volleyball Jerseys</option>
+              <option>Round Neck Shirts</option>
+              <option>Polo Shirts</option>
+              <option>Jackets & Hoodies</option>
+              <option>Custom Merchandise</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Quantity</span>
+            <input class="input" id="quantity" name="quantity" type="number" min="1" value="12" />
+          </label>
+          <label class="form-field">
+            <span>Target Deadline</span>
+            <input class="input" id="deadline" name="deadline" type="date" />
+          </label>
+          <button class="btn btn-solid full" type="submit">Compute Estimate</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-content">
+      <a class="brand-lockup" href="index.html">
+        <img class="brand-mark" src="assets/brand-logo.png" alt="Bossmerksph Apparel bulldog logo" />
+        <span class="brand-type">Bossmerksph <small>Apparel</small></span>
+      </a>
+      <p>Â© <span data-year></span> Bossmerksph Apparel. Full Sublimation Services.</p>
+      <p>Contact: 0951-177-9005 / 0977-313-7040</p>
+    </div>
+  </footer>
+  <script src="cordova.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
+
