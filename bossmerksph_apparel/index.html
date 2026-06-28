@@ -6,7 +6,7 @@
   <title>Bossmerksph Apparel | Full Sublimation Services</title>
   <meta name="description" content="Bossmerksph Apparel custom sublimation website for jerseys, polos, shirts, jackets, merchandise, mockup requests, and quotations." />
   <link rel="stylesheet" href="css/styles.css" />
-</head>
+</head>	
 <body>
   <header class="site-header">
     <div class="container nav">
@@ -16,25 +16,26 @@
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#products">Products</a>
-        <a href="#fabrics">Fabrics</a>
-        <a href="#studio">Design Studio</a>
-        <a href="#process">Process</a>
-        <a href="#quote">Quote</a>
+        <a href="index.html">Home</a>
+		<a href="products.html">Products</a>
+		<a href="design.html">Design Studio</a>
+		<a href="sample.html">Sample</a>
+        <a href="fabric.html">Fabrics</a>
+        <a href="process.html">Process</a>
+        <a href="quick.html">Quote</a>
       </nav>
 
       <div class="nav-actions">
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
           <span>☼</span><i></i><span>☾</span>
         </button>
-        <a href="./php/login.php" class="btn btn-outline">Login</a>
-        <a href="./php/register.php" class="btn btn-solid">Register</a>
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-solid">Register</a>
       </div>
 
       <button class="menu-toggle" data-menu-toggle aria-label="Open menu">☰</button>
     </div>
   </header>
-
   <main>
     <section class="hero-branded" id="home" aria-label="Bossmerksph Apparel hero banner">
       <div class="hero-bg"></div>
@@ -50,266 +51,7 @@
         </div>
       </div>
     </section>
-
-    <section class="product-strip" id="products">
-      <div class="container">
-        <div class="section-title-row">
-          <div>
-            <p class="section-kicker">Our Products</p>
-            <h2>Choose what you want to customize.</h2>
-          </div>
-          <a class="view-link" href="#studio">View all products →</a>
-        </div>
-
-        <div class="product-row">
-          <article class="product-card" data-product-card="Basketball Jerseys">
-            <img src="assets/product-basketball.png" alt="Basketball jersey sublimation sample" />
-            <div class="product-card-body">
-              <h3>Basketball Jerseys</h3>
-              <p>Custom basketball uniforms with names, numbers, logos, and coordinated shorts.</p>
-              <a href="#studio">Customize Now →</a>
-            </div>
-          </article>
-
-          <article class="product-card" data-product-card="Volleyball Jerseys">
-            <img src="assets/product-volleyball.png" alt="Volleyball jersey sublimation sample" />
-            <div class="product-card-body">
-              <h3>Volleyball Jerseys</h3>
-              <p>Lightweight, durable, and built for performance on the court.</p>
-              <a href="#studio">Customize Now →</a>
-            </div>
-          </article>
-
-          <article class="product-card" data-product-card="Round Neck Shirts">
-            <img src="assets/product-roundneck.png" alt="Round neck shirt sublimation sample" />
-            <div class="product-card-body">
-              <h3>Round Neck Shirts</h3>
-              <p>Perfect for events, organizations, and everyday merchandise.</p>
-              <a href="#studio">Customize Now →</a>
-            </div>
-          </article>
-
-          <article class="product-card" data-product-card="Polo Shirts">
-            <img src="assets/product-polo.png" alt="Polo shirt sublimation sample" />
-            <div class="product-card-body">
-              <h3>Polo Shirts</h3>
-              <p>Corporate, school, and team polos with clean sublimation branding.</p>
-              <a href="#studio">Customize Now →</a>
-            </div>
-          </article>
-
-          <article class="product-card" data-product-card="Jackets & Hoodies">
-            <img src="assets/product-hoodie.png" alt="Jackets and hoodies sublimation sample" />
-            <div class="product-card-body">
-              <h3>Jackets & Hoodies</h3>
-              <p>Premium outerwear for teams and brands that demand presence.</p>
-              <a href="#studio">Customize Now →</a>
-            </div>
-          </article>
-
-          <article class="product-card" data-product-card="Custom Merchandise">
-            <img src="assets/product-merch.png" alt="Custom merchandise sample" />
-            <div class="product-card-body">
-              <h3>Custom Merchandise</h3>
-              <p>Caps, bags, mugs, and more—your brand, everywhere.</p>
-              <a href="#studio">Customize Now →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="studio">
-      <div class="container studio-shell">
-        <div class="studio-head">
-          <div>
-            <p class="section-kicker">Design Studio</p>
-            <h2>Create a client-ready apparel brief.</h2>
-            <p>This studio changes the mockup preview based on the selected product, fabric, style, colors, and name or number. The AI generator can be connected later through an API.</p>
-          </div>
-          <div class="studio-actions">
-            <button class="btn btn-outline" type="button">▣ Start from Template</button>
-            <button class="btn btn-outline" type="button">▱ Save Design</button>
-          </div>
-        </div>
-
-        <div class="studio-grid">
-          <form class="designer-panel" id="studioForm">
-            <label class="form-field">
-              <span>Product Type</span>
-              <select class="select" id="productType">
-                <option>Basketball Jerseys</option>
-                <option>Volleyball Jerseys</option>
-                <option>Round Neck Shirts</option>
-                <option>Polo Shirts</option>
-                <option>Jackets & Hoodies</option>
-                <option>Custom Merchandise</option>
-              </select>
-            </label>
-
-            <label class="form-field">
-              <span>Fabric Type</span>
-              <select class="select" id="fabricType">
-                <option>Dry Fit</option>
-                <option>Microfiber</option>
-                <option>Honeycomb</option>
-                <option>Lacoste</option>
-                <option>Premium Mesh</option>
-              </select>
-            </label>
-
-            <label class="form-field">
-              <span>Style / Silhouette</span>
-              <select class="select" id="styleDirection">
-                <option>Modern Streetwear</option>
-                <option>Modern Sidewave</option>
-                <option>Premium Monochrome</option>
-                <option>Classic Varsity</option>
-                <option>Bold Esports</option>
-              </select>
-            </label>
-
-            <div class="form-field">
-              <span>Main Colors <small>Live preview</small></span>
-              <div class="color-palette">
-                <input type="color" id="primaryColor" value="#0d0d0d" aria-label="Primary color" />
-                <input type="color" id="secondaryColor" value="#f2f2f2" aria-label="Secondary color" />
-                <input type="color" id="accentColor" value="#777777" aria-label="Accent color" />
-                <span class="swatch-preview" data-swatch-preview></span>
-              </div>
-            </div>
-
-            <label class="form-field">
-              <span>Name, Number, or Text</span>
-              <input class="input" id="printText" value="24" maxlength="18" />
-            </label>
-
-            <label class="form-field">
-              <span>Design Brief <small>optional</small></span>
-              <textarea class="textarea" id="designBrief" placeholder="Example: Black and white bulldog-inspired jersey, aggressive typography, team name at front, number at back, gray side panels..."></textarea>
-            </label>
-
-            <button class="btn btn-solid full" type="button" id="generatePromptBtn">Generate AI Mockup Prompt</button>
-            <div class="prompt-box" id="generatedPrompt">Your AI-ready prompt will appear here.</div>
-          </form>
-
-          <div class="preview-panel">
-            <div class="preview-label">
-              <span>Live Mockup Preview</span>
-              <strong data-preview-title>Basketball Jerseys / Modern Streetwear</strong>
-            </div>
-            <div class="jersey-preview-card">
-              <div class="mockup-stage" id="mockupStage" aria-live="polite"></div>
-            </div>
-            <div class="preview-tools" aria-label="Preview controls">
-              <button type="button" data-template="Modern Streetwear">Street</button>
-              <button type="button" data-template="Modern Sidewave">Wave</button>
-              <button type="button" data-template="Premium Monochrome">Mono</button>
-              <button type="button" data-template="Bold Esports">Esports</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section sample-section">
-      <div class="container sample-grid">
-        <div class="sample-copy">
-          <p class="section-kicker">Sample Design</p>
-          <h2>Premium black-and-white jersey presentation.</h2>
-          <p>The website now uses a real apparel mockup style instead of emoji icons or flat placeholder graphics. This sample can be used as your first portfolio/product showcase design.</p>
-          <ul class="feature-list">
-            <li>Front and back jersey preview</li>
-            <li>Bossmerksph bulldog branding</li>
-            <li>Name, number, and sublimation-ready layout</li>
-          </ul>
-        </div>
-        <figure class="sample-image">
-          <img src="assets/sample-basketball-jersey.png" alt="Bossmerksph Apparel basketball jersey front and back sample" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="section compact-section" id="fabrics">
-      <div class="container">
-        <div class="section-title-row">
-          <div>
-            <p class="section-kicker">Fabric Options</p>
-            <h2>Materials clients can understand before ordering.</h2>
-          </div>
-        </div>
-        <div class="fabric-grid">
-          <article class="fabric-card"><span>01</span><h3>Dry Fit</h3><p>Light, breathable, and comfortable for basketball, volleyball, and activewear.</p></article>
-          <article class="fabric-card"><span>02</span><h3>Microfiber</h3><p>Smooth surface with crisp sublimation output for uniforms and event wear.</p></article>
-          <article class="fabric-card"><span>03</span><h3>Honeycomb</h3><p>Textured option for durable team apparel and sport-oriented designs.</p></article>
-          <article class="fabric-card"><span>04</span><h3>Lacoste</h3><p>Best for polo shirts, organization uniforms, and semi-formal apparel.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section compact-section" id="process">
-      <div class="container">
-        <div class="section-title-row">
-          <div>
-            <p class="section-kicker">Process</p>
-            <h2>From client account to production tracking.</h2>
-          </div>
-        </div>
-        <div class="workflow">
-          <article class="step-card"><b>01</b><h3>Register</h3><p>Client creates an account and logs in using database-validated credentials.</p></article>
-          <article class="step-card"><b>02</b><h3>Design Brief</h3><p>Client selects product, fabric, colors, quantity, and reference details.</p></article>
-          <article class="step-card"><b>03</b><h3>Mockup Review</h3><p>Designer or AI-assisted tool prepares a sample for client approval.</p></article>
-          <article class="step-card"><b>04</b><h3>Quotation</h3><p>Admin computes pricing based on product type, quantity, and complexity.</p></article>
-          <article class="step-card"><b>05</b><h3>Production</h3><p>Order status moves through approved, printing, sewing, and completed.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section quote-section" id="quote">
-      <div class="container quote-grid">
-        <div>
-          <p class="section-kicker">Quick Quote</p>
-          <h2>Estimate the starting project range.</h2>
-          <p>This frontend estimator can later be connected to MySQL so every quote request appears in the admin dashboard.</p>
-          <div id="quoteResult" class="form-message"></div>
-        </div>
-        <form class="quote-form" id="quoteForm">
-          <label class="form-field">
-            <span>Product</span>
-            <select class="select" id="quoteProduct" name="quoteProduct">
-              <option>Basketball Jerseys</option>
-              <option>Volleyball Jerseys</option>
-              <option>Round Neck Shirts</option>
-              <option>Polo Shirts</option>
-              <option>Jackets & Hoodies</option>
-              <option>Custom Merchandise</option>
-            </select>
-          </label>
-          <label class="form-field">
-            <span>Quantity</span>
-            <input class="input" id="quantity" name="quantity" type="number" min="1" value="12" />
-          </label>
-          <label class="form-field">
-            <span>Target Deadline</span>
-            <input class="input" id="deadline" name="deadline" type="date" />
-          </label>
-          <button class="btn btn-solid full" type="submit">Compute Estimate</button>
-        </form>
-      </div>
-    </section>
   </main>
-
-  <footer class="footer">
-    <div class="container footer-content">
-      <a class="brand-lockup" href="index.html">
-        <img class="brand-mark" src="assets/brand-logo.png" alt="Bossmerksph Apparel bulldog logo" />
-        <span class="brand-type">Bossmerksph <small>Apparel</small></span>
-      </a>
-      <p>© <span data-year></span> Bossmerksph Apparel. Full Sublimation Services.</p>
-      <p>Contact: 0951-177-9005 / 0977-313-7040</p>
-    </div>
-  </footer>
-
   <script src="js/main.js"></script>
 </body>
 </html>

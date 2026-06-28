@@ -4,7 +4,6 @@ const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-sche
 const initialTheme = storedTheme || (prefersLight ? 'light' : 'dark');
 root.setAttribute('data-theme', initialTheme);
 
-/* Switch to Light/Dark Mode */
 function syncThemeButtons() {
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     const activeTheme = root.getAttribute('data-theme') || 'dark';
