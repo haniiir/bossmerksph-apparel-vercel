@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bossmerksph Apparel | Full Sublimation Services</title>
+  <meta name="description" content="Bossmerksph Apparel custom sublimation website for jerseys, polos, shirts, jackets, merchandise, mockup requests, and quotations." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>	
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand-lockup" href="index.html" aria-label="Bossmerksph Apparel Home">
+        <img class="brand-mark" src="assets/brand-logo.png" alt="Bossmerksph Apparel bulldog logo" />
+        <span class="brand-type">Bossmerksph <small>Apparel</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+		    <a href="design.html">Design Studio</a>
+		    <a href="sample.html">Sample</a>
+        <a href="process.html">Process</a>
+        <a href="quick.html">Quote</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span>☼</span><i></i><span>☾</span>
+        </button>
+        <a href="login.html" class="btn btn-outline">Login</a>
+      </div>
+
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu">☰</button>
+    </div>
+  </header>
+  <main>
+    <section class="section" id="studio">
+      <div class="container studio-shell">
+        <div class="studio-head">
+          <div>
+            <p class="section-kicker">Design Studio</p>
+            <h2>Create a client-ready apparel brief.</h2>
+            <p>This studio changes the mockup preview based on the selected product, fabric, style, colors, and name or number. The AI generator can be connected later through an API.</p>
+          </div>
+          <div class="studio-actions">
+            <button class="btn btn-outline" type="button">▣ Start from Template</button>
+            <button class="btn btn-outline" type="button">▱ Save Design</button>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <form class="designer-panel" id="studioForm">
+            <label class="form-field">
+              <span>Jersey Section</span>
+              <select class="select" id="productType">
+                <option>Basketball Jerseys</option>
+                <option>Volleyball Jerseys</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Fabric Type</span>
+              <select class="select" id="fabricType">
+                <option>Dry Fit</option>
+                <option>Microfiber</option>
+                <option>Honeycomb</option>
+                <option>Lacoste</option>
+                <option>Premium Mesh</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Style / Silhouette</span>
+              <select class="select" id="styleDirection">
+                <option>Modern Streetwear</option>
+                <option>Modern Sidewave</option>
+                <option>Premium Monochrome</option>
+                <option>Classic Varsity</option>
+                <option>Bold Esports</option>
+              </select>
+            </label>
+
+            <div class="form-field">
+              <span>Main Colors <small>Live preview</small></span>
+              <div class="color-palette">
+                <input type="color" id="primaryColor" value="#0d0d0d" aria-label="Primary color" />
+                <input type="color" id="secondaryColor" value="#f2f2f2" aria-label="Secondary color" />
+                <input type="color" id="accentColor" value="#777777" aria-label="Accent color" />
+                <span class="swatch-preview" data-swatch-preview></span>
+              </div>
+            </div>
+
+            <label class="form-field">
+              <span>Name, Number, or Text</span>
+              <input class="input" id="printText" value="24" maxlength="18" />
+            </label>
+
+            <label class="form-field">
+              <span>Design Brief <small>optional</small></span>
+              <textarea class="textarea" id="designBrief" placeholder="Example: Black and white bulldog-inspired jersey, aggressive typography, team name at front, number at back, gray side panels..."></textarea>
+            </label>
+
+            <button class="btn btn-solid full" type="button" id="generatePromptBtn">Generate AI Mockup Prompt</button>
+            <div class="prompt-box" id="generatedPrompt">Your AI-ready prompt will appear here.</div>
+          </form>
+
+          <div class="preview-panel">
+            <div class="preview-label">
+              <span>Live Mockup Preview</span>
+              <strong data-preview-title>Basketball Jerseys / Modern Streetwear</strong>
+            </div>
+            <div class="jersey-preview-card">
+              <div class="mockup-stage" id="mockupStage" aria-live="polite"></div>
+            </div>
+            <div class="preview-tools" aria-label="Preview controls">
+              <button type="button" data-template="Modern Streetwear">Street</button>
+              <button type="button" data-template="Modern Sidewave">Wave</button>
+              <button type="button" data-template="Premium Monochrome">Mono</button>
+              <button type="button" data-template="Bold Esports">Esports</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-content">
+      <a class="brand-lockup" href="index.html">
+        <img class="brand-mark" src="assets/brand-logo.png" alt="Bossmerksph Apparel bulldog logo" />
+        <span class="brand-type">Bossmerksph <small>Apparel</small></span>
+      </a>
+      <p>© <span data-year></span> Bossmerksph Apparel. Full Sublimation Services.</p>
+      <p>Contact: 0951-177-9005 / 0977-313-7040</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

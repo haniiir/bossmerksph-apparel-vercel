@@ -1,0 +1,13 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="180" rx="42" fill="#050505"/>
+  <circle cx="90" cy="90" r="68" fill="#111" stroke="#fff" stroke-width="6"/>
+  <path d="M51 69L35 40L67 56M129 69L145 40L113 56" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M53 72C60 44 120 44 127 72C136 106 116 135 90 135C64 135 44 106 53 72Z" fill="#fff"/>
+  <path d="M91 56C111 58 121 70 126 91C120 82 108 79 94 80C92 72 91 64 91 56Z" fill="#111"/>
+  <path d="M63 89C68 81 80 81 86 89C77 88 72 92 66 98" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+  <path d="M117 89C112 81 100 81 94 89C103 88 108 92 114 98" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+  <path d="M75 112C83 105 97 105 105 112" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+  <path d="M83 102C87 97 93 97 97 102C94 107 86 107 83 102Z" fill="#111"/>
+  <path d="M73 123H107" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+  <text x="90" y="163" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="18" fill="#fff">BOSSMERKSPH</text>
+</svg>
