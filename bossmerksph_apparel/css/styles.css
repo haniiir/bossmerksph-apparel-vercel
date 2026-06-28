@@ -367,7 +367,7 @@ html[data-theme="light"] .hero-bg {
 
 .product-row {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5,minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1487,7 +1487,7 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   display: flex;
   flex-direction: row !important;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 24px;
 }
 
 /* Itinutulak pabalik ang title row sa buong lapad bago mag-flex ang cards */
@@ -1495,6 +1495,11 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   flex-basis: 100%;
 }
 
+.dtf-row {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0, 1fr));
+  gap: 12px;
+}
 /* ==========================================================================
    THE DTF CARD CONFIGURATION (.dtf-card)
    ========================================================================== */
@@ -1508,7 +1513,7 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   /* Flexbox setup para maging pantay ang grid kahit 2 cards lang ito */
   flex: 1 1 calc(50% - 24px); /* Hahati sa 2 columns nang maayos sa malalaking screen */
   max-width: calc(50% - 12px);
-  min-width: 150;
+  min-width: 290px;
   
   display: flex;
   flex-direction: column;
