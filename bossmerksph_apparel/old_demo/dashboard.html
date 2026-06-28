@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard | Bossmerksph Apparel</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="dashboard-page">
+  <main class="dashboard-layout">
+    <aside class="sidebar">
+      <a class="brand-lockup" href="index.html">
+        <img class="brand-mark" src="assets/brand-logo.png" alt="Bossmerksph Apparel bulldog logo" />
+        <span class="brand-type">Bossmerksph <small>Apparel</small></span>
+      </a>
+
+      <nav>
+        <a class="active" href="#overview">Overview</a>
+        <a href="index.html#studio">Design Studio</a>
+        <a href="index.html#quote">Request Quote</a>
+        <a href="#users">Registered Users</a>
+        <button type="button" data-theme-toggle>Switch Theme</button>
+        <button type="button" data-logout>Logout</button>
+      </nav>
+    </aside>
+
+    <section class="dashboard-main">
+      <div class="dash-top" id="overview">
+        <div>
+          <span class="eyebrow">Logged in as <span data-session-name>Client</span></span>
+          <h1>Customer Dashboard</h1>
+        </div>
+        <a href="index.html#studio" class="btn btn-solid">Create New Mockup Brief</a>
+      </div>
+
+      <div class="dash-grid">
+        <article class="dash-card"><strong>3</strong><span>Saved design briefs</span></article>
+        <article class="dash-card"><strong>1</strong><span>Pending quotation</span></article>
+        <article class="dash-card"><strong>0</strong><span>Orders in production</span></article>
+      </div>
+
+      <section class="section compact-section" id="orders">
+        <div class="section-title-row">
+          <div>
+            <p class="section-kicker">Order Tracking</p>
+            <h2>Sample client order records.</h2>
+            <p>This is a static dashboard preview. In the PHP/MySQL version, these records should come from your database.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Order ID</th><th>Product</th><th>Fabric</th><th>Quantity</th><th>Status</th><th>Updated</th></tr></thead>
+            <tbody>
+              <tr><td>BM-2026-001</td><td>Basketball Jerseys</td><td>Dry Fit</td><td>12</td><td><span class="status-pill">Mockup Review</span></td><td>Today</td></tr>
+              <tr><td>BM-2026-002</td><td>Polo Shirts</td><td>Lacoste</td><td>25</td><td><span class="status-pill">Quotation Sent</span></td><td>Yesterday</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section compact-section" id="users">
+        <div class="section-title-row">
+          <div>
+            <p class="section-kicker">Registration Database Preview</p>
+            <h2>Registered user records.</h2>
+            <p>For frontend demo only, user data is stored in browser localStorage. Use the PHP/MySQL version for real database validation.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Email Status</th><th>Created</th></tr></thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth-demo.js"></script>
+</body>
+</html>
