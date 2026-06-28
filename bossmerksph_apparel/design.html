@@ -50,55 +50,54 @@
         </div>
 
         <div class="studio-grid">
-          <form class="designer-panel" id="studioForm">
-            <label class="form-field">
-              <span>Jersey Section</span>
-              <select id="jersey-section">
-                <option value="basketball">Basketball Jerseys</option>
-              </select>
+<form class="designer-panel" id="studioForm">
+  <label class="form-field">
+    <span>Product Type</span>
+    <select class="select" id="productType" name="category">
+      <option value="jersey">Standard Jersey</option>
+      <option value="reversible">Reversible Jersey Sando</option>
+      <option value="warmer">Warmer w/ Hoodie</option>
+      <option value="tshirt">T-Shirt</option>
+      <option value="polo">Polo Shirt</option>
+    </select>
+  </label>
 
-            <label class="form-field">
-              <span>Type</span>
-              <select class="select" id="fabricType">
-                <option>STANDARD JERSEY </option>
-                <option>REVERSIBLE JERSEY SANDO (UNISEX)</option>
-              </select>
-            </label>
+  <label class="form-field">
+    <span>Fabric Type</span>
+    <select class="select" id="fabricType" name="fabric"></select>
+  </label>
 
-            <label class="form-field">
-              <span>Style / Silhouette</span>
-              <select class="select" id="styleDirection">
-                <option>Modern Streetwear</option>
-                <option>Modern Sidewave</option>
-                <option>Premium Monochrome</option>
-                <option>Classic Varsity</option>
-                <option>Bold Esports</option>
-              </select>
-            </label>
+  <label class="form-field">
+    <span>Neckline / Collar</span>
+    <select class="select" id="necklineType" name="neckline"></select>
+  </label>
 
-            <div class="form-field">
-              <span>Main Colors <small>Live preview</small></span>
-              <div class="color-palette">
-                <input type="color" id="primaryColor" value="#0d0d0d" aria-label="Primary color" />
-                <input type="color" id="secondaryColor" value="#f2f2f2" aria-label="Secondary color" />
-                <input type="color" id="accentColor" value="#777777" aria-label="Accent color" />
-                <span class="swatch-preview" data-swatch-preview></span>
-              </div>
-            </div>
+  <label class="form-field">
+    <span>Order Composition</span>
+    <select class="select" name="composition">
+      <option value="full">Full Set</option>
+      <option value="upper">Upper Only</option>
+      <option value="lower">Lower Only</option>
+    </select>
+  </label>
 
-            <label class="form-field">
-              <span>Name, Number, or Text</span>
-              <input class="input" id="printText" value="24" maxlength="18" />
-            </label>
+  <label class="form-field">
+    <span>Surname</span>
+    <input class="input" type="text" name="surname" placeholder="e.g. DELA CRUZ">
+  </label>
+  
+  <label class="form-field">
+    <span>Number</span>
+    <input class="input" type="number" name="number" placeholder="00">
+  </label>
 
-            <label class="form-field">
-              <span>Design Brief <small>optional</small></span>
-              <textarea class="textarea" id="designBrief" placeholder="Example: Black and white bulldog-inspired jersey, aggressive typography, team name at front, number at back, gray side panels..."></textarea>
-            </label>
+  <label class="form-field">
+    <span>Design Reference</span>
+    <input type="file" name="designRef" accept="image/*">
+  </label>
 
-            <button class="btn btn-solid full" type="button" id="generatePromptBtn">Generate AI Mockup Prompt</button>
-            <div class="prompt-box" id="generatedPrompt">Your AI-ready prompt will appear here.</div>
-          </form>
+  <button class="btn btn-solid full" type="submit" id="generatePromptBtn">Generate AI Mockup Prompt</button>
+</form>
 
           <div class="preview-panel">
             <div class="preview-label">
@@ -130,30 +129,5 @@
     </div>
   </footer>
   <script src="js/main.js"></script>
-  <script>
-    window.onload = function() {
-        // 1. Get the parameter from the URL
-        const urlParams = new URLSearchParams(window.location.search);
-        const productType = urlParams.get('product');
-
-        // 2. Target the dropdown
-        const dropdown = document.getElementById('jersey-section');
-
-        // 3. If a parameter exists, set the dropdown and update the form
-        if (productType) {
-            dropdown.value = productType;
-            
-            // Call your existing function that filters the other options
-            // Replace 'updateFormFields' with your actual function name
-            updateFormFields(productType); 
-        }
-    };
-
-    function updateFormFields(type) {
-        // This is where you write the logic to show/hide 
-        // options based on the type selected
-        console.log("Form updated for: " + type);
-    }
-</script>
 </body>
 </html>

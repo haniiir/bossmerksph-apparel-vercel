@@ -525,3 +525,4 @@ document.querySelectorAll('header nav a').forEach(link => {
     link.classList.add('active');
   }
 });
+
