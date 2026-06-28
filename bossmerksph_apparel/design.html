@@ -43,14 +43,10 @@
             <h2>Create a client-ready apparel brief.</h2>
             <p>This studio changes the mockup preview based on the selected product, fabric, style, colors, and name or number. The AI generator can be connected later through an API.</p>
           </div>
-          <div class="studio-actions">
-            <button class="btn btn-outline" type="button">▣ Start from Template</button>
-            <button class="btn btn-outline" type="button">▱ Save Design</button>
-          </div>
         </div>
 
         <div class="studio-grid">
-          <form class="designer-panel" id="studioForm">
+          <form class="designer-panel" id="studioForm" method="POST" action="email.php">
             <label class="form-field">
               <span>Jersey Section</span>
               <select class="select" id="sectionType">
@@ -157,7 +153,9 @@
           </form>
 
           <div class="preview-panel">
-            <img src="..\bossmerksph_apparel\assets\brand-logo.png">
+            <div id="watermark">
+              <img src="..\bossmerksph_apparel\assets\brand-logo.png">
+            </div>
             <div class="preview-label">
               <span>Live Mockup Preview</span>
               <strong data-preview-title>Basketball Jerseys / Modern Streetwear</strong>
