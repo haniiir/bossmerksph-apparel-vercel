@@ -1461,3 +1461,18 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
     grid-template-columns: 1fr;
   }
 }
+
+/* Product/service card images - show full image without cutting */
+.product-card img,
+.service-card img,
+.studio-card img,
+.work-card img,
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  background: #111;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}

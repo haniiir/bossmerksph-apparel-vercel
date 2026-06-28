@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | Bossmerksph Apparel</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+  <button class="theme-toggle auth-theme" type="button" data-theme-toggle aria-label="Switch theme"><span>â˜¼</span><i></i><span>â˜¾</span></button>
+
+  <main class="auth-shell">
+    <section class="auth-side">
+      <a class="brand-lockup" href="index.html">
+        <img class="brand-mark" src="C:\Users\kayemalutao\Documents\WMS\bossmerksph_apparel\assets\brand-logo.png" alt="Bossmerksph Apparel bulldog logo" />
+        <span class="brand-type">Bossmerksph <small>Apparel</small></span>
+      </a>
+      <div class="auth-copy">
+        <span class="eyebrow">Client Registration</span>
+        <h1>Start your custom apparel order.</h1>
+        <p>Create an account to request mockups, save design briefs, receive quotations, and track sublimation orders.</p>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <h2>Create Account</h2>
+      <p>Use valid details so Bossmerksph Apparel can contact you about your design, quotation, and order status.</p>
+      <div id="formMessage" class="form-message"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="fullName">Full name / business name</label>
+          <input class="input" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Juan Dela Cruz" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">Contact number <span class="hint">Optional but recommended</span></label>
+          <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="09XX-XXX-XXXX" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="username">Username <span class="hint">4â€“20 chars</span></label>
+          <input class="input" id="username" name="username" type="text" autocomplete="username" placeholder="clientname_24" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="client@email.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a strong password" required />
+          <div class="password-rules" aria-label="Password requirements">
+            <span data-rule="length">â€¢ At least 8 characters</span>
+            <span data-rule="uppercase">â€¢ At least 1 uppercase letter</span>
+            <span data-rule="lowercase">â€¢ At least 1 lowercase letter</span>
+            <span data-rule="number">â€¢ At least 1 number</span>
+            <span data-rule="special">â€¢ At least 1 special character</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm password</label>
+          <input class="input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-type password" required />
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" name="agree" />
+          <span>I agree that my information will be used for account creation, quotation, design communication, and order processing.</span>
+        </label>
+
+        <button class="btn btn-solid full" type="submit">Register</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Login here</a></p>
+    </section>
+  </main>
+  <script src="cordova.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+  <script src="js/auth-demo.js"></script>
+</body>
+</html>
+
+
