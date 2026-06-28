@@ -1336,3 +1336,250 @@ header nav a:hover, header nav a.active,
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
 }
+
+/* ==========================================
+   CONTACT INFORMATION CONTAINER ONLY
+   ========================================== */
+
+/* 1. Ang mismong Glassmorphism Box/Card (Default: Light Mode) */
+.step-card {
+  background: rgba(0, 0, 0, 0.05); /* Banayad na madilim na tint para sa puting background */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effect para sa Card */
+.step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* 2. Titulo sa loob ng Card (Contact Information) */
+.step-card h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  color: #000000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 10px;
+}
+
+/* 3. Mga Hanay ng Detalye (Icon + Teksto) */
+.step-card p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #444444;
+  font-weight: 500;
+}
+
+/* Estilo para sa mga Google Icons sa loob ng card */
+.step-card p .material-symbols-outlined {
+  font-size: 1.25rem;
+  color: #000000;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 8px;
+  border-radius: 50%;
+}
+
+/* ==========================================
+   DARK MODE ADJUSTMENT VIA DATA-THEME
+   ========================================== */
+html[data-theme="dark"] .step-card {
+  /* Nagiging maputing tint naman para lumitaw sa madilim mong background */
+  background: rgba(255, 255, 255, 0.1); 
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .step-card h3 {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+html[data-theme="dark"] .step-card p {
+  color: #cccccc;
+}
+
+html[data-theme="dark"] .step-card p .material-symbols-outlined {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dtf-strip,
+.section {
+  padding: 42px 0;
+}
+
+/* ==========================================================================
+   DIRECT-TO-FILM (DTF) SECTION STRIP
+   ========================================================================== */
+.dtf-strip {
+  padding: 80px 0;
+  background-color: var(--bg-body, #f8f7f4); /* Sumusunod sa Global Theme Background */
+  border-top: 1px solid var(--glass-border, rgba(0, 0, 0, 0.08));
+}
+
+/* Base structural layout ng block */
+.dtf-strip .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ==========================================================================
+   SECTION TITLE ROW (Header & View All Link)
+   ========================================================================== */
+.dtf-strip .section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  margin-bottom: 10px;
+  flex-basis: 100%;
+  
+  /* Hihilahin nito ang text pabalik sa kaliwa ng 15px */
+  margin-left: -150px;
+}
+
+/* "Direct-to-Film (DTF) SERVICES (CUSTOM DESIGN)" */
+.dtf-strip .section-kicker {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted, #555555);
+  margin: 0;
+}
+
+/* "View all products →" link */
+.dtf-strip .view-link {
+  color: var(--text-main, #000000);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: opacity 0.2s ease;
+}
+
+.dtf-strip .view-link:hover {
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   DTF CARDS WRAPPER (THE FIXED ROW)
+   ========================================================================== */
+/* Dahil self-closing ang <div class="DTF-row"></div> sa HTML mo, ang .container 
+   mismo ang nagsisilbing main layout engine para maging magkatabi ang mga dtf-card mo */
+.dtf-strip .container {
+  display: flex;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Itinutulak pabalik ang title row sa buong lapad bago mag-flex ang cards */
+.dtf-strip .section-title-row {
+  flex-basis: 100%;
+}
+
+/* ==========================================================================
+   THE DTF CARD CONFIGURATION (.dtf-card)
+   ========================================================================== */
+.dtf-card {
+  background-color: var(--bg-card, #ffffff);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border, rgba(0, 0, 0, 0.08));
+  box-shadow: 0 4px 20px var(--glass-shadow, rgba(0, 0, 0, 0.03));
+  
+  /* Flexbox setup para maging pantay ang grid kahit 2 cards lang ito */
+  flex: 1 1 calc(50% - 24px); /* Hahati sa 2 columns nang maayos sa malalaking screen */
+  max-width: calc(50% - 12px);
+  min-width: 150;
+  
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dtf-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px var(--glass-shadow, rgba(0, 0, 0, 0.08));
+}
+
+/* Itim na display canvas para sa jacket/merch previews mo */
+.dtf-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background-color: #111111; /* Nananatiling black mockup frame */
+  display: block;
+}
+
+/* Puting layout para sa details ng card */
+.dtf-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Pangalan ng Produkto (e.g., Jackets & Hoodies) */
+.dtf-card-body h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-main, #000000);
+  margin-bottom: 10px;
+}
+
+/* Deskripsyon ng Produkto */
+.dtf-card-body p {
+  font-size: 0.95rem;
+  color: var(--text-muted, #666666);
+  line-height: 1.45;
+  margin-bottom: 24px;
+  flex-grow: 1; /* Awtomatikong ipapantay ang push ng button sa pinakailalim */
+}
+
+/* "Customize Now →" Action Link */
+.dtf-card-body a {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main, #000000);
+  padding: 12px 20px;
+  border: 1px solid var(--btn-border, #e0e0e0);
+  border-radius: 8px;
+  background-color: transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover state ng Card Button */
+.dtf-card-body a:hover {
+  background-color: var(--text-main, #000000);
+  color: var(--bg-card, #ffffff);
+  border-color: var(--text-main, #000000);
+}
+
+/* Responsive breakpoint para sa maliliit na mobile view */
+@media (max-width: 768px) {
+  .dtf-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
