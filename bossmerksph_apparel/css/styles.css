@@ -1283,13 +1283,12 @@ html[data-theme="light"] .mockup-display::before {
 
 .nav-actions a:hover, 
 nav ul li a:hover {
-  color: #ffcc00; /* Babaguhin nito ang kulay ng text (halimbawa: gold/yellow) */
+  color: #f2f1ec; /* Babaguhin nito ang kulay ng text (halimbawa: gold/yellow) */
   text-shadow: 0 0 8px rgba(255, 204, 0, 0.6); /* Nagdadagdag ng bahagyang glow effect */
   transition: all 0.3s ease; /* Para smooth at hindi bigla ang pagbago ng kulay */
 }
 
 .nav-active {
-  color: #ffcc00 !important; 
+  color: #f5f5f5 !important; 
   font-weight: bold;
-  border-bottom: 2px solid #ffcc00; /* Opsyonal: may permanenteng guhit sa ilalim */
 }
