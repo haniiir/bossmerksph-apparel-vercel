@@ -53,31 +53,87 @@
           <form class="designer-panel" id="studioForm">
             <label class="form-field">
               <span>Jersey Section</span>
-              <select id="jersey-section">
+              <select class="select" id="sectionType">
                 <option value="basketball">Basketball Jerseys</option>
-              </select>
-
-            <label class="form-field">
-              <span>Type</span>
-              <select class="select" id="fabricType">
-                <option>STANDARD JERSEY </option>
-                <option>REVERSIBLE JERSEY SANDO (UNISEX)</option>
               </select>
             </label>
 
             <label class="form-field">
-              <span>Style / Silhouette</span>
+              <span>Jersey Type</span>
+              <select class="select" id="jerseyType">
+                <option>Standard Jersey</option>
+                <option>Reversible Jersey Sando</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Fabric Type</span>
+              <select class="select" id="fabricType">
+                <option>US Polydex (220 GSM)</option>
+                <option>US Polydex (200 GSM)</option>
+                <option>Aircool</option>
+                <option>Semi-Aircool</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Jersey Style</span>
               <select class="select" id="styleDirection">
-                <option>Modern Streetwear</option>
-                <option>Modern Sidewave</option>
-                <option>Premium Monochrome</option>
-                <option>Classic Varsity</option>
-                <option>Bold Esports</option>
+                <option>Sando</option>
+                <option>Short Sleeves</option>
+              </select>
+            </label>
+            
+            <label class="form-field">
+              <span>Neckline</span>
+              <select class="select" id="neckDirection">
+                <option>Roundneck</option>
+                <option>V-Neck</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Back Cut</span>
+              <select class="select" id="backDirection">
+                <option>Normal Cut</option>
+                <option>NBA Cut (+50)</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Linings</span>
+              <select class="select" id=liningDirection">
+                <option>Plain Ribbing</option>
+                <option>Striped Ribbing</option>
+                <option>Double-Striped Ribbing</option>
+              </select>
+            </label>
+            
+            <label class="form-field">
+              <span>Side Panel Style</span>
+              <select class="select" id=sideDirection">
+                <option>Plain</option>
+                <option>Pattern Matching</option>
+                <option>Straight Block</option>
+                <option>Flared Wedge</option>
+                <option>Contour Wave</option>
+                <option>Truncated Panel</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Pattern Selection</span>
+              <select class="select" id=sideDirection">
+                <option>Plain</option>
+                <option>Geometric</option>
+                <option>Abstract</option>
+                <option>Gradient</option>
+                <option>Thematic Patterns</option>
               </select>
             </label>
 
             <div class="form-field">
-              <span>Main Colors <small>Live preview</small></span>
+              <span>Color<small>Live preview</small></span>
               <div class="color-palette">
                 <input type="color" id="primaryColor" value="#0d0d0d" aria-label="Primary color" />
                 <input type="color" id="secondaryColor" value="#f2f2f2" aria-label="Secondary color" />
@@ -107,12 +163,6 @@
             </div>
             <div class="jersey-preview-card">
               <div class="mockup-stage" id="mockupStage" aria-live="polite"></div>
-            </div>
-            <div class="preview-tools" aria-label="Preview controls">
-              <button type="button" data-template="Modern Streetwear">Street</button>
-              <button type="button" data-template="Modern Sidewave">Wave</button>
-              <button type="button" data-template="Premium Monochrome">Mono</button>
-              <button type="button" data-template="Bold Esports">Esports</button>
             </div>
           </div>
         </div>
