@@ -1280,15 +1280,34 @@ html[data-theme="light"] .mockup-display::before {
     border-radius: 18px;
   }
 }
-
-.nav-actions a:hover, 
-nav ul li a:hover {
-  color: #f2f1ec; /* Babaguhin nito ang kulay ng text (halimbawa: gold/yellow) */
-  text-shadow: 0 0 8px rgba(255, 204, 0, 0.6); /* Nagdadagdag ng bahagyang glow effect */
-  transition: all 0.3s ease; /* Para smooth at hindi bigla ang pagbago ng kulay */
+/* Base settings para sa mga links sa navbar niyo */
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Awang sa pagitan ng mga tabs */
 }
 
-.nav-active {
-  color: #b01616 !important; 
-  font-weight: bold;
+nav ul li a {
+  display: inline-block;
+  text-decoration: none;
+  color: #aaaaaa; /* Default color: medyo gray kapag hindi pinindot */
+  font-weight: 500;
+  transform: translateY(0); /* Default na pwesto */
+  transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+
+/* HOVER EFFECT: Aangat at puputi kapag tinapatan ng mouse */
+nav ul li a:hover {
+  color: #ffffff; 
+  transform: translateY(-5px); /* Ito yung pag-angat na gusto mo */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* THE STAY EFFECT (.nav-active): Kakapit at permanenteng mananatiling 
+   nakaangat at puti kahit alisin ang mouse, hangga't hindi lumilipat ng page! */
+nav ul li a.nav-active {
+  color: #ffffff !important;
+  transform: translateY(-5px) !important; /* Pinipilit nitong manatiling nakaangat */
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
 }
