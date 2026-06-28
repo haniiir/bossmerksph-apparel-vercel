@@ -1433,11 +1433,10 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
 #watermark {
   position: absolute;
   z-index: 3;
-  bottom: 65px;
-  right: 5px;
   opacity: 0.5;
-  width: 120%;
-  color:white;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
 }
 
 .portfolio-row {
