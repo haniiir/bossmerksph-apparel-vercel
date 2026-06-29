@@ -1430,15 +1430,6 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   display: block;
 }
 
-#watermark {
-  position: absolute;
-  z-index: 3;
-  opacity: 0.5;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
-
 .portfolio-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
