@@ -1,469 +1,867 @@
-(() => {
-  const $ = (selector) => document.querySelector(selector);
+(function () {
+  if (window.__bossmerksphOrderFormLoaded) {
+    console.warn("order-form.js already loaded. Duplicate script blocked.");
+    return;
+  }
 
-  const productConfig = {
-    basketball: {
-      label: "Basketball Jerseys",
+  window.__bossmerksphOrderFormLoaded = true;
+  window.__bossmerksphOrderSubmitting = false;
+
+  const PRODUCT_OPTIONS = {
+    "Basketball Jerseys": {
       types: ["Standard Jersey", "Reversible Jersey Sando"],
-      fabrics: ["US Polydex (220 GSM)", "US Polydex (200 GSM)", "US Polydex (160 GSM)", "Aircool", "Semi-Aircool"],
-      styles: ["Sando", "Short Sleeves"],
-      jerseyFields: true
+      fabrics: [
+        "US Polydex (220 GSM)",
+        "US Polydex (200 GSM)",
+        "US Polydex (160 GSM)",
+        "Aircool",
+        "Semi-Aircool"
+      ],
+      styles: ["Sando", "Short Sleeves"]
     },
-    warmer: {
-      label: "Warmer Jersey w/ Hoodie",
-      types: ["Warmer Jersey w/ Hoodie"],
-      fabrics: ["US Polydex (220 GSM)", "US Polydex (200 GSM)", "Aircool", "Semi-Aircool"],
-      styles: ["Short Sleeves", "Long Sleeves", "Hoodie"],
-      jerseyFields: true
+    "Volleyball Jerseys": {
+      types: ["Standard Jersey", "Reversible Jersey"],
+      fabrics: [
+        "US Polydex (220 GSM)",
+        "US Polydex (200 GSM)",
+        "US Polydex (160 GSM)",
+        "Aircool",
+        "Semi-Aircool"
+      ],
+      styles: ["Short Sleeves", "Long Sleeves"]
     },
-    tshirt: {
-      label: "T-Shirt",
-      types: ["Standard T-Shirt"],
-      fabrics: ["US Polydex (220 GSM)", "US Polydex (200 GSM)", "Aircool", "Semi-Aircool", "Dri-Fit"],
-      styles: ["Short Sleeves", "Long Sleeves"],
-      jerseyFields: true
+    "Warmer Jerseys": {
+      types: ["Warmer Jersey", "Warmer Jersey w/ Hoodie"],
+      fabrics: [
+        "US Polydex (220 GSM)",
+        "US Polydex (200 GSM)",
+        "US Polydex (160 GSM)",
+        "Aircool",
+        "Semi-Aircool"
+      ],
+      styles: ["Long Sleeves", "Hoodie"]
     },
-    polo: {
-      label: "Polo Shirt",
+    "T-Shirts": {
+      types: ["Standard T-Shirt", "Dri-Fit Shirt", "Pro Club Inspired"],
+      fabrics: ["Dri-Fit", "US Polydex (220 GSM)", "US Polydex (200 GSM)"],
+      styles: ["Short Sleeves", "Long Sleeves"]
+    },
+    "Polo Shirts": {
       types: ["Polo Shirt"],
-      fabrics: ["US Polydex (220 GSM)", "US Polydex (200 GSM)"],
-      styles: ["Short Sleeves", "Long Sleeves"],
-      jerseyFields: false
-    },
-    dtf: {
-      label: "Direct-to-Film Merchandise",
-      types: ["Proclub", "Yalex", "Drifit", "Sweatshirt", "Uniform", "Hoodie/Jacket", "Tote Bag", "Caps", "Mug"],
-      fabrics: ["N/A"],
-      styles: ["Direct-to-Film Print"],
-      jerseyFields: false
+      fabrics: ["US Polydex (220 GSM)", "US Polydex (200 GSM)", "Dri-Fit"],
+      styles: ["Short Sleeves", "Long Sleeves"]
     }
   };
 
-  function value(id) {
-    return document.getElementById(id)?.value.trim() || "";
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function $(selector) {
+    return document.querySelector(selector);
+  }
+
+  function $all(selector) {
+    return Array.from(document.querySelectorAll(selector));
+  }
+
+  function getAnyElement(ids) {
+    for (const id of ids) {
+      const element = byId(id);
+      if (element) return element;
+    }
+
+    return null;
+  }
+
+  function getAnyValue(ids, fallback = "") {
+    const element = getAnyElement(ids);
+
+    if (!element) return fallback;
+
+    if (element.type === "file") {
+      return element.files && element.files.length > 0
+        ? element.files[0].name
+        : fallback;
+    }
+
+    return String(element.value || "").trim() || fallback;
+  }
+
+  function setAnyValue(ids, value) {
+    const element = getAnyElement(ids);
+
+    if (element) {
+      element.value = value;
+    }
+  }
+
+  function setTextByIds(ids, value) {
+    const element = getAnyElement(ids);
+
+    if (element) {
+      element.textContent = value;
+    }
+  }
+
+  function escapeText(value) {
+    return String(value || "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
   }
 
   function setStatus(message, type = "") {
-    const status = $("#formStatus");
-    if (!status) return;
+    const status =
+      byId("formStatus") ||
+      byId("orderStatus") ||
+      byId("quoteStatus") ||
+      $(".form-status") ||
+      $(".order-status");
+
+    if (!status) {
+      console.log(message);
+      return;
+    }
 
     status.textContent = message;
     status.className = `form-status ${type}`.trim();
   }
 
-  function setOptions(id, options) {
-    const select = document.getElementById(id);
-    if (!select) return;
+  function getOutputBox() {
+    return (
+      byId("generatedOrderRequest") ||
+      byId("generatedOrder") ||
+      byId("orderOutput") ||
+      byId("orderRequestOutput") ||
+      $("textarea[readonly]") ||
+      $(".generated-order-request textarea")
+    );
+  }
 
-    const oldValue = select.value;
-    select.innerHTML = options.map((option) => `<option>${option}</option>`).join("");
+  function setOutputText(text) {
+    const output = getOutputBox();
 
-    if (options.includes(oldValue)) {
-      select.value = oldValue;
+    if (!output) return;
+
+    if ("value" in output) {
+      output.value = text;
+    } else {
+      output.textContent = text;
     }
+  }
+
+  function getOutputText() {
+    const output = getOutputBox();
+
+    if (!output) return "";
+
+    if ("value" in output) {
+      return output.value || "";
+    }
+
+    return output.textContent || "";
+  }
+
+  function populateSelect(select, options) {
+    if (!select || !Array.isArray(options) || options.length === 0) return;
+
+    const currentValue = select.value;
+
+    select.innerHTML = options
+      .map((option) => `<option value="${escapeText(option)}">${escapeText(option)}</option>`)
+      .join("");
+
+    if (options.includes(currentValue)) {
+      select.value = currentValue;
+    }
+  }
+
+  function getProductSectionElement() {
+    return getAnyElement(["productSection", "sectionType", "jerseySection"]);
+  }
+
+  function getProductTypeElement() {
+    return getAnyElement(["productType", "jerseyType"]);
+  }
+
+  function getFabricTypeElement() {
+    return getAnyElement(["fabricType"]);
+  }
+
+  function getStyleElement() {
+    return getAnyElement(["styleDirection", "jerseyStyle", "styleType"]);
   }
 
   function updateProductOptions() {
-    const section = value("productSection") || "basketball";
-    const config = productConfig[section] || productConfig.basketball;
+    const productSectionElement = getProductSectionElement();
 
-    setOptions("productType", config.types);
-    setOptions("fabricType", config.fabrics);
-    setOptions("styleType", config.styles);
+    if (!productSectionElement) return;
 
-    ["neckline", "backCut", "linings", "sidePanel", "patternSelection"].forEach((id) => {
-      const field = document.getElementById(id);
-      if (!field) return;
+    if (productSectionElement.options && productSectionElement.options.length <= 1) {
+      productSectionElement.innerHTML = Object.keys(PRODUCT_OPTIONS)
+        .map((section) => `<option value="${escapeText(section)}">${escapeText(section)}</option>`)
+        .join("");
+    }
 
-      field.disabled = !config.jerseyFields;
+    const section = productSectionElement.value || "Basketball Jerseys";
+    const config = PRODUCT_OPTIONS[section] || PRODUCT_OPTIONS["Basketball Jerseys"];
 
-      if (!config.jerseyFields) {
-        field.value = "N/A";
-      }
-    });
-
-    updateFreebieNotice();
-    updateSummary();
+    populateSelect(getProductTypeElement(), config.types);
+    populateSelect(getFabricTypeElement(), config.fabrics);
+    populateSelect(getStyleElement(), config.styles);
   }
 
-  function updateFreebieNotice() {
-    const quantity = Number(value("quantity") || 0);
-    const notice = $("#freebieNotice");
+  function loadLinkedDesignRequest() {
+    const params = new URLSearchParams(window.location.search);
 
-    if (!notice) return;
+    const designRequestId = params.get("design_request_id") || "";
+    const designRequestCode = params.get("design_request_code") || "";
 
-    if (quantity > 12) {
+    let designRequestIdInput = byId("designRequestId");
+    let designRequestCodeInput = byId("designRequestCode");
+
+    const form = byId("orderForm") || $("form");
+
+    if (form && !designRequestIdInput) {
+      designRequestIdInput = document.createElement("input");
+      designRequestIdInput.type = "hidden";
+      designRequestIdInput.id = "designRequestId";
+      designRequestIdInput.name = "design_request_id";
+      form.prepend(designRequestIdInput);
+    }
+
+    if (form && !designRequestCodeInput) {
+      designRequestCodeInput = document.createElement("input");
+      designRequestCodeInput.type = "hidden";
+      designRequestCodeInput.id = "designRequestCode";
+      designRequestCodeInput.name = "design_request_code";
+      form.prepend(designRequestCodeInput);
+    }
+
+    if (designRequestIdInput) {
+      designRequestIdInput.value = designRequestId;
+    }
+
+    if (designRequestCodeInput) {
+      designRequestCodeInput.value = designRequestCode;
+    }
+
+    const notice = byId("linkedDesignNotice");
+    const codeText = byId("linkedDesignCode");
+
+    if (notice && designRequestId) {
       notice.hidden = false;
-      notice.textContent = "Freebies eligible: quantity exceeds 12. Muse/coach item may apply.";
-    } else {
-      notice.hidden = true;
-      notice.textContent = "";
+    }
+
+    if (codeText && designRequestCode) {
+      codeText.textContent = designRequestCode;
     }
   }
 
+  function getPlayerContainer() {
+    let container =
+      byId("playersContainer") ||
+      byId("playerRows") ||
+      byId("playersList") ||
+      byId("rosterRows") ||
+      $(".players-container") ||
+      $(".player-rows");
+
+    if (container) return container;
+
+    const addButton = byId("addPlayerBtn");
+
+    if (!addButton) return null;
+
+    container = document.createElement("div");
+    container.id = "playersContainer";
+    container.className = "players-container";
+
+    const playerList =
+      $(".player-list") ||
+      addButton.closest(".order-card") ||
+      addButton.closest(".form-card") ||
+      addButton.closest(".order-section") ||
+      addButton.parentElement;
+
+    if (playerList) {
+      playerList.appendChild(container);
+    }
+
+    return container;
+  }
+
+  function getPlayerRows() {
+    return $all("#playersContainer .player-row, [data-player-row], .player-row, .roster-row");
+  }
+
   function createPlayerRow(index) {
-    const row = document.createElement("tr");
+    const row = document.createElement("div");
+    row.className = "player-row";
+    row.setAttribute("data-player-row", "true");
 
     row.innerHTML = `
-      <td class="player-index">${index}</td>
-      <td><input class="table-input player-surname" type="text" placeholder="SURNAME"></td>
-      <td><input class="table-input player-number" type="number" placeholder="24"></td>
-      <td>
-        <select class="table-input player-size">
-          <option>XS</option>
-          <option>S</option>
-          <option selected>M</option>
-          <option>L</option>
-          <option>XL</option>
-          <option>2XL</option>
-          <option>3XL</option>
-          <option>4XL</option>
-        </select>
-      </td>
-      <td>
-        <select class="table-input player-gender">
-          <option>Male</option>
-          <option>Female</option>
-          <option>Unisex</option>
-        </select>
-      </td>
-      <td><button class="remove-player" type="button" aria-label="Remove player">×</button></td>
+      <span class="player-row-number">${index}</span>
+
+      <input
+        class="input player-name"
+        type="text"
+        placeholder="Surname"
+        aria-label="Player surname"
+        data-player-name
+      />
+
+      <input
+        class="input player-number"
+        type="text"
+        placeholder="Number"
+        aria-label="Player number"
+        data-player-number
+      />
+
+      <select class="select player-size" aria-label="Size" data-player-size>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M" selected>M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="2XL">2XL</option>
+        <option value="3XL">3XL</option>
+        <option value="4XL">4XL</option>
+      </select>
+
+      <select class="select player-gender" aria-label="Gender" data-player-gender>
+        <option value="Male" selected>Male</option>
+        <option value="Female">Female</option>
+        <option value="Unisex">Unisex</option>
+      </select>
+
+      <button class="btn btn-outline remove-player-btn" type="button" aria-label="Remove player">
+        ×
+      </button>
     `;
-
-    row.querySelector(".remove-player").addEventListener("click", () => {
-      row.remove();
-      renumberPlayers();
-      syncQuantityFromRows();
-      updateSummary();
-    });
-
-    row.querySelectorAll("input, select").forEach((field) => {
-      field.addEventListener("input", updateSummary);
-      field.addEventListener("change", updateSummary);
-    });
 
     return row;
   }
 
-  function addPlayerRow() {
-    const tbody = $("#playerRows");
-    if (!tbody) return;
+  function renumberPlayerRows() {
+    getPlayerRows().forEach((row, index) => {
+      const number = row.querySelector(".player-row-number");
 
-    tbody.appendChild(createPlayerRow(tbody.children.length + 1));
-    syncQuantityFromRows();
-    updateSummary();
-  }
-
-  function renumberPlayers() {
-    document.querySelectorAll("#playerRows tr").forEach((row, index) => {
-      const indexCell = row.querySelector(".player-index");
-      if (indexCell) indexCell.textContent = index + 1;
+      if (number) {
+        number.textContent = String(index + 1);
+      }
     });
   }
 
-  function syncQuantityFromRows() {
-    const rows = document.querySelectorAll("#playerRows tr").length;
-    const quantityInput = $("#quantity");
+  function addPlayerRow() {
+    const container = getPlayerContainer();
 
-    if (quantityInput && rows > 0) {
-      quantityInput.value = rows;
+    if (!container) {
+      setStatus("Player container was not found.", "error");
+      return;
     }
 
-    updateFreebieNotice();
+    const row = createPlayerRow(getPlayerRows().length + 1);
+    container.appendChild(row);
+
+    updateSummary();
   }
 
-  function getPlayers() {
-    return [...document.querySelectorAll("#playerRows tr")]
-      .map((row) => ({
-        surname: row.querySelector(".player-surname")?.value.trim() || "",
-        number: row.querySelector(".player-number")?.value.trim() || "",
-        size: row.querySelector(".player-size")?.value || "",
-        gender: row.querySelector(".player-gender")?.value || ""
-      }))
-      .filter((player) => player.surname || player.number);
+  function removePlayerRow(button) {
+    const row = button.closest(".player-row, [data-player-row], .roster-row");
+
+    if (!row) return;
+
+    row.remove();
+    renumberPlayerRows();
+    updateSummary();
   }
 
-  function collectData() {
-    const section = value("productSection") || "basketball";
-    const config = productConfig[section] || productConfig.basketball;
+  function collectPlayers() {
+    return getPlayerRows()
+      .map((row, index) => {
+        const nameInput = row.querySelector("[data-player-name], .player-name");
+        const numberInput = row.querySelector("[data-player-number], .player-number");
+        const sizeInput = row.querySelector("[data-player-size], .player-size");
+        const genderInput = row.querySelector("[data-player-gender], .player-gender");
+
+        return {
+          row: index + 1,
+          name: nameInput ? nameInput.value.trim() : "",
+          number: numberInput ? numberInput.value.trim() : "",
+          size: sizeInput ? sizeInput.value.trim() : "",
+          gender: genderInput ? genderInput.value.trim() : ""
+        };
+      })
+      .filter((player) => {
+        return player.name || player.number || player.size || player.gender;
+      });
+  }
+
+  function getQuantity() {
+    const rawQuantity = getAnyValue(["quantity", "orderQuantity", "qty"], "");
+    const parsedQuantity = Number.parseInt(rawQuantity, 10);
+
+    if (Number.isFinite(parsedQuantity) && parsedQuantity > 0) {
+      return parsedQuantity;
+    }
+
+    const players = collectPlayers();
+
+    if (players.length > 0) {
+      return players.length;
+    }
+
+    return 1;
+  }
+
+  function getFreebieText(quantity) {
+    return quantity >= 20 ? "Eligible for freebies" : "Not eligible";
+  }
+
+  function collectOrderData() {
+    const referenceInput = getAnyElement([
+      "designReference",
+      "referenceFile",
+      "uploadDesignReference"
+    ]);
+
+    const designReferenceFile =
+      referenceInput && referenceInput.files && referenceInput.files.length > 0
+        ? referenceInput.files[0].name
+        : "No file selected";
+
+    const productSection = getAnyValue(
+      ["productSection", "sectionType", "jerseySection"],
+      "Basketball Jerseys"
+    );
+
+    const productType = getAnyValue(
+      ["productType", "jerseyType"],
+      "Standard Jersey"
+    );
+
+    const fabricType = getAnyValue(
+      ["fabricType"],
+      "US Polydex (220 GSM)"
+    );
+
+    const jerseyStyle = getAnyValue(
+      ["styleDirection", "jerseyStyle", "styleType"],
+      "Sando"
+    );
+
+    const quantity = getQuantity();
+    const players = collectPlayers();
+
+    const primaryColor = getAnyValue(["primaryColor"], "");
+    const secondaryColor = getAnyValue(["secondaryColor"], "");
+    const accentColor = getAnyValue(["accentColor"], "");
+    const preferredColors = getAnyValue(["preferredColors"], "");
 
     return {
-      client: {
-        name: value("clientName"),
-        contact: value("contactNumber"),
-        email: value("emailAddress"),
-        team: value("teamName"),
-        address: value("deliveryAddress")
-      },
-      product: {
-        section: config.label,
-        type: value("productType"),
-        fabric: value("fabricType"),
-        style: value("styleType"),
-        gender: value("gender"),
-        composition: value("orderComposition"),
-        neckline: value("neckline"),
-        backCut: value("backCut"),
-        linings: value("linings"),
-        sidePanel: value("sidePanel"),
-        pattern: value("patternSelection")
-      },
-      order: {
-        quantity: Number(value("quantity") || 0),
-        defaultSize: value("defaultSize"),
-        targetDate: value("targetDate"),
-        designInstructions: value("designInstructions"),
-        freebiesEligible: Number(value("quantity") || 0) > 12
-      },
-      players: getPlayers()
+      designRequestId: getAnyValue(["designRequestId"], ""),
+      designRequestCode: getAnyValue(["designRequestCode"], ""),
+
+      fullName: getAnyValue(["fullName", "customerName", "name"], ""),
+      contactNumber: getAnyValue(["contactNumber", "phoneNumber", "phone", "customerPhone"], ""),
+      emailAddress: getAnyValue(["emailAddress", "email", "customerEmail"], ""),
+      teamOrganization: getAnyValue(["teamOrganization", "teamOrg", "organization", "teamName"], ""),
+      deliveryAddress: getAnyValue(["deliveryAddress", "pickupAddress", "address"], "NA"),
+
+      productSection,
+      productType,
+      fabricType,
+      jerseyStyle,
+      neckline: getAnyValue(["neckDirection", "neckline"], "Roundneck"),
+      backCut: getAnyValue(["backDirection", "backCut"], "Normal Cut"),
+      linings: getAnyValue(["liningDirection", "linings"], "Plain Ribbing"),
+      sidePanel: getAnyValue(["sideDirection", "sidePanel"], "Plain"),
+      pattern: getAnyValue(["patternDirection", "pattern"], "Plain"),
+
+      primaryColor,
+      secondaryColor,
+      accentColor,
+      preferredColors: preferredColors || [primaryColor, secondaryColor, accentColor].filter(Boolean).join(", "),
+
+      quantity,
+      players,
+      designReferenceFile,
+      designInstructions: getAnyValue(["designInstructions", "designBrief", "instructions"], "N/A"),
+      targetDate: getAnyValue(["targetDate", "deadline", "targetDeadline"], ""),
+
+      freebies: getFreebieText(quantity)
     };
   }
 
-  function validate(data) {
-    if (!data.client.name) return "Please enter the client full name.";
-    if (!data.client.contact) return "Please enter the contact number.";
-    if (!data.client.team) return "Please enter the team or organization name.";
-    if (!data.order.quantity || data.order.quantity < 1) return "Quantity must be at least 1.";
+  function validateOrderData(data) {
+    if (!data.fullName) return "Please enter the customer's full name.";
+    if (!data.contactNumber) return "Please enter a contact number.";
+    if (!data.emailAddress) return "Please enter an email address.";
+    if (!data.productSection) return "Please select a product section.";
+    if (!data.productType) return "Please select a product type.";
+    if (!data.fabricType) return "Please select a fabric type.";
+    if (!data.quantity || data.quantity <= 0) return "Please enter a valid quantity.";
 
     return "";
   }
 
-  function formatOrderMessage(data, result = null) {
-    const playerLines = data.players.length
-      ? data.players.map((player, index) => {
-          return `${index + 1}. ${player.surname || "N/A"} | #${player.number || "N/A"} | ${player.size || "N/A"} | ${player.gender || "N/A"}`;
-        }).join("\n")
-      : "No player list added.";
+  function buildPlayerText(players) {
+    if (!players.length) {
+      return "No player list added.";
+    }
 
-    return `
-BOSSMERKSPH APPAREL ORDER REQUEST
-${result ? `Order Code: ${result.order_code}` : ""}
+    return players
+      .map((player, index) => {
+        const name = player.name || `Player ${index + 1}`;
+        const number = player.number || "N/A";
+        const size = player.size || "N/A";
+        const gender = player.gender || "N/A";
+
+        return `${index + 1}. ${name} | #${number} | ${size} | ${gender}`;
+      })
+      .join("\n");
+  }
+
+  function buildOrderRequestText(data, orderCode = "Pending") {
+    const linkedDesignLine = data.designRequestCode
+      ? `Linked Design Request: ${data.designRequestCode} (ID: ${data.designRequestId})`
+      : "Linked Design Request: None";
+
+    return `BOSSMERKSPH APPAREL ORDER REQUEST
+Order Code: ${orderCode}
+${linkedDesignLine}
 
 CLIENT INFORMATION
-Full Name: ${data.client.name}
-Contact Number: ${data.client.contact}
-Email Address: ${data.client.email || "N/A"}
-Team / Organization: ${data.client.team}
-Delivery / Pickup Address: ${data.client.address || "N/A"}
+Full Name: ${data.fullName || "N/A"}
+Contact Number: ${data.contactNumber || "N/A"}
+Email Address: ${data.emailAddress || "N/A"}
+Team / Organization: ${data.teamOrganization || "N/A"}
+Delivery / Pickup Address: ${data.deliveryAddress || "NA"}
 
 PRODUCT DETAILS
-Product Section: ${data.product.section}
-Product Type: ${data.product.type}
-Fabric Type: ${data.product.fabric}
-Style: ${data.product.style}
-Gender: ${data.product.gender}
-Order Composition: ${data.product.composition}
-Neckline: ${data.product.neckline}
-Back Cut: ${data.product.backCut}
-Linings: ${data.product.linings}
-Side Panel Style: ${data.product.sidePanel}
-Pattern Selection: ${data.product.pattern}
+Product Section: ${data.productSection}
+Product Type: ${data.productType}
+Fabric Type: ${data.fabricType}
+Style: ${data.jerseyStyle}
+Neckline: ${data.neckline}
+Back Cut: ${data.backCut}
+Linings: ${data.linings}
+Side Panel Style: ${data.sidePanel}
+Pattern Selection: ${data.pattern}
+Preferred Colors: ${data.preferredColors || "N/A"}
 
-QUANTITY / SIZE
-Total Quantity: ${data.order.quantity}
-Default Size: ${data.order.defaultSize}
-Target Date: ${data.order.targetDate || "N/A"}
-Freebies Eligible: ${data.order.freebiesEligible ? "Yes" : "No"}
+ORDER DETAILS
+Quantity: ${data.quantity}
+Target Date: ${data.targetDate || "N/A"}
+Freebies: ${data.freebies}
 
 PLAYER LIST
-${playerLines}
+${buildPlayerText(data.players)}
 
-DESIGN INSTRUCTIONS
-${data.order.designInstructions || "N/A"}
-`.trim();
+DESIGN REFERENCE
+Reference File:
+${data.designReferenceFile || "No file selected"}
+
+Design Instructions:
+${data.designInstructions || "N/A"}
+
+NOTE:
+This request was generated from the Bossmerksph Apparel website form.
+Design reference files should be sent separately if needed.`;
   }
 
   function updateSummary() {
-    const summary = $("#orderSummary");
-    if (!summary) return;
+    const data = collectOrderData();
 
-    const data = collectData();
+    setTextByIds(["summaryProduct", "productSummary"], `${data.productType}, ${data.fabricType}`);
+    setTextByIds(["summaryQuantity", "quantitySummary"], String(data.quantity));
+    setTextByIds(["summaryPlayers", "playersSummary", "playersAdded"], String(data.players.length));
+    setTextByIds(["summaryFreebies", "freebiesSummary", "freebieSummary"], data.freebies);
 
-    summary.innerHTML = `
-      <div class="summary-item">
-        <span>Client</span>
-        <strong>${data.client.name || "Not set"}</strong>
-      </div>
-      <div class="summary-item">
-        <span>Team</span>
-        <strong>${data.client.team || "Not set"}</strong>
-      </div>
-      <div class="summary-item">
-        <span>Product</span>
-        <strong>${data.product.section} — ${data.product.type || "Not set"}</strong>
-      </div>
-      <div class="summary-item">
-        <span>Fabric / Style</span>
-        <strong>${data.product.fabric || "N/A"} / ${data.product.style || "N/A"}</strong>
-      </div>
-      <div class="summary-item">
-        <span>Quantity</span>
-        <strong>${data.order.quantity || 0}</strong>
-      </div>
-      <div class="summary-item">
-        <span>Players Added</span>
-        <strong>${data.players.length}</strong>
-      </div>
-      <div class="summary-item">
-        <span>Freebies</span>
-        <strong>${data.order.freebiesEligible ? "Eligible" : "Not eligible"}</strong>
-      </div>
-    `;
-  }
-
-  async function submitOrder(event) {
-    event.preventDefault();
-
-    const data = collectData();
-    const error = validate(data);
-
-    if (error) {
-      setStatus(error, "error");
-      return;
-    }
-
-    const output = $("#orderOutput");
-    const submitBtn = $("#generateOrderBtn");
-
-    if (submitBtn) submitBtn.disabled = true;
-    setStatus("Saving order to database...", "loading");
-
-    try {
-      const formData = new FormData();
-      formData.append("order_json", JSON.stringify(data));
-
-      const fileInput = $("#designReference");
-      if (fileInput && fileInput.files.length > 0) {
-        formData.append("design_reference", fileInput.files[0]);
-      }
-
-      const response = await fetch("php/save_order.php", {
-        method: "POST",
-        body: formData
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Failed to save order.");
-      }
-
-      const message = formatOrderMessage(data, result);
-
-      if (output) output.value = message;
-
-      localStorage.setItem("bossmerksph_latest_order_request", message);
-      localStorage.setItem("bossmerksph_latest_order_code", result.order_code);
-
-      localStorage.setItem(
-        "bossmerksph_latest_receipt",
-        JSON.stringify({
-          result,
-          data,
-          generatedAt: new Date().toISOString()
-        })
-      );
-
-      const receiptBtn = document.getElementById("viewReceiptBtn");
-        if (receiptBtn) {
-            receiptBtn.hidden = false;
-        }
-
-      setStatus(`Order saved successfully. ${result.order_code}. You can now view the receipt.`, "success");
-    } catch (error) {
-      setStatus(error.message || "Server error while saving order.", "error");
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
+    setOutputText(buildOrderRequestText(data));
   }
 
   async function copyOrder() {
-    const output = $("#orderOutput");
-
-    if (!output || !output.value.trim()) {
-      setStatus("Submit the order first before copying.", "error");
-      return;
-    }
+    const text = getOutputText() || buildOrderRequestText(collectOrderData());
 
     try {
-      await navigator.clipboard.writeText(output.value);
+      await navigator.clipboard.writeText(text);
       setStatus("Order details copied to clipboard.", "success");
-    } catch {
-      output.select();
-      document.execCommand("copy");
-      setStatus("Order details copied to clipboard.", "success");
+    } catch (error) {
+      setStatus("Unable to copy automatically. Please copy the text manually.", "error");
     }
   }
 
   function downloadOrder() {
-    const output = $("#orderOutput");
+    const data = collectOrderData();
+    const text = getOutputText() || buildOrderRequestText(data);
+    const fileName = `bossmerksph-order-request-${Date.now()}.txt`;
 
-    if (!output || !output.value.trim()) {
-      setStatus("Submit the order first before downloading.", "error");
-      return;
-    }
+    const blob = new Blob([text], {
+      type: "text/plain;charset=utf-8"
+    });
 
-    const blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = fileName;
 
-    link.href = url;
-    link.download = "bossmerksph-order-request.txt";
     document.body.appendChild(link);
     link.click();
     link.remove();
 
-    URL.revokeObjectURL(url);
-    setStatus("Order request downloaded.", "success");
+    URL.revokeObjectURL(link.href);
+
+    setStatus("Order request TXT downloaded.", "success");
   }
 
   function resetForm() {
-    const form = $("#orderForm");
-    const rows = $("#playerRows");
-    const output = $("#orderOutput");
+    const form = byId("orderForm") || $("form");
 
-    if (form) form.reset();
-    if (rows) rows.innerHTML = "";
-    if (output) output.value = "";
-
-    updateProductOptions();
-
-    for (let i = 0; i < 5; i += 1) {
-      addPlayerRow();
+    if (form) {
+      form.reset();
     }
 
-    updateFreebieNotice();
+    const playerContainer = getPlayerContainer();
+
+    if (playerContainer) {
+      playerContainer.innerHTML = "";
+    }
+
+    setOutputText("Generated order details will appear here.");
+    setStatus("Form has been reset.", "");
+
+    const viewReceiptBtn = byId("viewReceiptBtn");
+
+    if (viewReceiptBtn) {
+      viewReceiptBtn.hidden = true;
+    }
+
+    loadLinkedDesignRequest();
+    updateProductOptions();
     updateSummary();
-    setStatus("");
+  }
+
+  function viewReceipt() {
+    const latest = localStorage.getItem("bossmerksph_latest_order");
+
+    if (!latest) {
+      window.open("receipt.html", "_blank");
+      return;
+    }
+
+    try {
+      const parsed = JSON.parse(latest);
+      const orderCode = parsed.orderCode || "";
+      const orderId = parsed.orderId || "";
+
+      const params = new URLSearchParams();
+
+      if (orderId) params.set("order_id", orderId);
+      if (orderCode) params.set("order_code", orderCode);
+
+      window.open(`receipt.html?${params.toString()}`, "_blank");
+    } catch (error) {
+      window.open("receipt.html", "_blank");
+    }
+  }
+
+  async function submitOrder(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    if (window.__bossmerksphOrderSubmitting) {
+      console.warn("Duplicate order submit blocked.");
+      return;
+    }
+
+    const data = collectOrderData();
+    const validationError = validateOrderData(data);
+
+    if (validationError) {
+      setStatus(validationError, "error");
+      return;
+    }
+
+    const submitBtn = byId("generateOrderBtn") || byId("submitOrderBtn");
+
+    window.__bossmerksphOrderSubmitting = true;
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+    }
+
+    setStatus("Submitting order to database...", "loading");
+
+    try {
+      const response = await fetch("php/save_order.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const rawText = await response.text();
+
+      let result;
+
+      try {
+        result = JSON.parse(rawText);
+      } catch (error) {
+        throw new Error("PHP returned invalid response: " + rawText);
+      }
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Failed to submit order.");
+      }
+
+      const orderCode =
+        result.order_code ||
+        result.orderCode ||
+        result.code ||
+        `ORDER-${String(result.order_id || result.orderId || Date.now()).padStart(5, "0")}`;
+
+      const orderId = result.order_id || result.orderId || "";
+
+      const finalText = buildOrderRequestText(data, orderCode);
+      setOutputText(finalText);
+
+      localStorage.setItem(
+        "bossmerksph_latest_order",
+        JSON.stringify({
+          orderId,
+          orderCode,
+          data,
+          orderText: finalText,
+          submittedAt: new Date().toISOString()
+        })
+      );
+
+      localStorage.setItem(
+        "bossmerksph_latest_receipt",
+        JSON.stringify({
+          orderId,
+          orderCode,
+          data,
+          orderText: finalText,
+          submittedAt: new Date().toISOString()
+        })
+      );
+
+      const viewReceiptBtn = byId("viewReceiptBtn");
+
+      if (viewReceiptBtn) {
+        viewReceiptBtn.hidden = false;
+      }
+
+      setStatus(`Order submitted successfully. ${orderCode}`, "success");
+    } catch (error) {
+      setStatus(error.message || "Server error while submitting order.", "error");
+      console.error(error);
+    } finally {
+      window.__bossmerksphOrderSubmitting = false;
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Order";
+      }
+    }
   }
 
   function bindEvents() {
-    $("#productSection")?.addEventListener("change", updateProductOptions);
-    $("#quantity")?.addEventListener("input", updateFreebieNotice);
-    $("#addPlayerBtn")?.addEventListener("click", addPlayerRow);
-    $("#orderForm")?.addEventListener("submit", submitOrder);
-    $("#copyOrderBtn")?.addEventListener("click", copyOrder);
-    $("#downloadOrderBtn")?.addEventListener("click", downloadOrder);
-    $("#resetOrderBtn")?.addEventListener("click", resetForm);
-    $("#viewReceiptBtn")?.addEventListener("click", () => {
-        window.open("receipt.html", "_blank");
+    const form = byId("orderForm") || $("form");
+    const submitBtn = byId("generateOrderBtn") || byId("submitOrderBtn");
+    const copyBtn = byId("copyOrderBtn");
+    const downloadBtn = byId("downloadOrderBtn");
+    const resetBtn = byId("resetOrderBtn");
+    const viewReceiptBtn = byId("viewReceiptBtn");
+
+    if (form) {
+      form.addEventListener("submit", submitOrder);
+    }
+
+    if (submitBtn) {
+      submitBtn.type = "button";
+      submitBtn.addEventListener("click", submitOrder);
+    }
+
+    if (copyBtn) {
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", copyOrder);
+    }
+
+    if (downloadBtn) {
+      downloadBtn.type = "button";
+      downloadBtn.addEventListener("click", downloadOrder);
+    }
+
+    if (resetBtn) {
+      resetBtn.type = "button";
+      resetBtn.addEventListener("click", resetForm);
+    }
+
+    if (viewReceiptBtn) {
+      viewReceiptBtn.type = "button";
+      viewReceiptBtn.addEventListener("click", viewReceipt);
+    }
+
+    document.addEventListener("click", (event) => {
+      const addButton = event.target.closest("#addPlayerBtn");
+
+      if (addButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        addPlayerRow();
+        return;
+      }
+
+      const removeButton = event.target.closest(".remove-player-btn, [data-remove-player]");
+
+      if (removeButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        removePlayerRow(removeButton);
+      }
     });
 
-    document.querySelectorAll("#orderForm input, #orderForm select, #orderForm textarea").forEach((field) => {
-      field.addEventListener("input", updateSummary);
-      field.addEventListener("change", updateSummary);
+    document.addEventListener("input", (event) => {
+      if (
+        event.target.closest("#orderForm") ||
+        event.target.closest(".order-section") ||
+        event.target.closest(".players-container")
+      ) {
+        updateSummary();
+      }
+    });
+
+    document.addEventListener("change", (event) => {
+      if (event.target === getProductSectionElement()) {
+        updateProductOptions();
+      }
+
+      if (
+        event.target.closest("#orderForm") ||
+        event.target.closest(".order-section") ||
+        event.target.closest(".players-container")
+      ) {
+        updateSummary();
+      }
     });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    loadLinkedDesignRequest();
     updateProductOptions();
-
-    for (let i = 0; i < 5; i += 1) {
-      addPlayerRow();
-    }
-
-    updateFreebieNotice();
-    updateSummary();
+    getPlayerContainer();
     bindEvents();
+    updateSummary();
   });
 })();
