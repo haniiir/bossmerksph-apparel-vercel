@@ -1482,9 +1482,50 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   object-fit: contain;
   object-position: center;
   display: block;
-  background: #111;
+  background: #383737;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
+
+/* Flex container to hold both columns side by side */
+.contact-layout-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch; /* Makes both columns equal height */
+  gap: 40px;            /* Adds a clean gap between the card and the map */
+  margin-top: 30px;
+  width: 100%;
+}
+
+/* Ensure the contact card scales cleanly */
+.contact-layout-grid .step-card {
+  flex: 1;
+  min-width: 320px;
+  margin: 0; /* Resets any unexpected outer margins */
+}
+
+/* Styling for the map container */
+.contact-map {
+  flex: 1.5; /* Gives the map slightly more horizontal space than the text card */
+  min-width: 320px;
+  min-height: 350px;
+  border-radius: 16px; /* Matches the rounded aesthetic of modern cards */
+  overflow: hidden;    /* Clips the iframe corners cleanly to match the border radius */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive adjustment for Mobile Devices */
+@media (max-width: 768px) {
+  .contact-layout-grid {
+    flex-direction: column; /* Stacks columns vertically on smaller screens */
+    gap: 20px;
+  }
+  
+  .contact-map {
+    min-height: 280px; /* Reduces height slightly on phones */
+  }
+}
+
 
 .features-grid {
     display: grid;
