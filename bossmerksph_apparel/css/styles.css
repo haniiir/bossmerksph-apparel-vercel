@@ -601,10 +601,10 @@ html[data-theme="light"] .hero-bg {
 
 .jersey-preview-card {
   height: 100%;
-  min-height: 50px;
+  min-height: 500px;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: 42px;
 }
 
 .jersey-preview-card img {
@@ -1668,16 +1668,13 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
 
 
 #mockupStage {
-  width: 100%;
-  height: clamp(420px, 68vh, 620px);
-  padding: 12px;
-  background: #080808;
-  border-radius: 22px;
-  overflow: hidden;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    overflow: auto;
 }
 
 #mockupStage .flat-template-svg {
@@ -2304,6 +2301,7 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   overflow: hidden;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.18);
+  box-sizing: border-box;
 }
 
 #mockupStage .form-sheet-header {
