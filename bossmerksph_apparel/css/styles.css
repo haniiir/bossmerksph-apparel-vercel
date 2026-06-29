@@ -43,6 +43,8 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
@@ -52,6 +54,10 @@ body {
     var(--page);
   font-family: var(--body-font);
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main {
+  flex: 1;
 }
 
 body::selection {
@@ -755,6 +761,7 @@ html[data-theme="light"] .hero-bg {
 }
 
 .footer {
+
   border-top: 1px solid var(--line);
   padding: 28px 0;
   background: var(--surface);
@@ -2132,6 +2139,7 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
     max-width: 100%;
     padding: 1rem;
   }
+}
 /* Flex container to hold both columns side by side */
 .contact-layout-grid {
   display: flex;
@@ -2162,47 +2170,10 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
 
 /* Responsive adjustment for Mobile Devices */
 @media (max-width: 768px) {
-  .contact-layout-grid {
-    flex-direction: column; /* Stacks columns vertically on smaller screens */
-    gap: 20px;
-  }
-  
-  .contact-map {
-    min-height: 280px; /* Reduces height slightly on phones */
-  }
-}
-
-
-.features-grid {
-    display: grid;
-    /* This ensures exactly 3 columns on desktops */
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 30px;
-    margin-top: 40px;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Highlight the printer model in blue */
-.highlight-blue {
-    color: #007bff; /* Standard professional blue */
-    font-weight: bold;
-}
-
-.feature-item {
-    padding: 20px;
-    border: 1px solid #333;
-    border-radius: 8px;
-}
-
-/* Make it responsive for mobile */
-@media (max-width: 768px) {
-    .features-grid {
-        grid-template-columns: 1fr; /* Stack into 1 column on mobile */
+    .contact-layout-grid {
+        flex-direction: column; /* Stacks columns vertically on smaller screens */
+        gap: 20px;
     }
-}
-
 }
 
 /* ===== DESIGN STUDIO SUBMIT STATUS ===== */
@@ -2225,43 +2196,6 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   color: #ffffff;
 }
 
-/* ===== AI DESIGN GENERATION ===== */
-
-.ai-design-status,
-.design-submit-status {
-  margin-top: 0.85rem;
-  font-weight: 800;
-  color: var(--muted, #aaaaaa);
-}
-
-.ai-design-status.success,
-.design-submit-status.success {
-  color: #9cffba;
-}
-
-.ai-design-status.error,
-.design-submit-status.error {
-  color: #ff9c9c;
-}
-
-.ai-design-status.loading,
-.design-submit-status.loading {
-  color: #ffffff;
-}
-
-.ai-design-output {
-  margin-top: 1rem;
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 18px;
-  overflow: hidden;
-  background: rgba(255,255,255,0.04);
-}
-
-.ai-design-output img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 /* ===== DESIGN SUBMIT NOTIFICATION ===== */
 
 .design-submit-status {
@@ -2666,4 +2600,32 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   #mockupStage .form-sheet-body {
     grid-template-columns: 1fr;
   }
+.contact-map {
+    min-height: 280px; /* Reduces height slightly on phones */
+}
+
+.features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* This forces 3 equal columns */
+      gap: 30px; /* Space between your feature items */
+}
+
+  /* Highlight the printer model in blue */
+.highlight-blue {
+      color: #007bff; /* Standard professional blue */
+      font-weight: bold;
+}
+
+.feature-item {
+      padding: 20px;
+      border: 1px solid #333;
+      border-radius: 8px;
+}
+ /* Make it responsive for mobile */
+@media (max-width: 768px){
+  .features-grid {
+      grid-template-columns: 1fr; /* Stack into 1 column on mobile */
+  }
+}
+
 }
