@@ -1287,9 +1287,6 @@ html[data-theme="light"] .mockup-display::before {
   }
 }
 
-/* ==========================================
-   1. BASE STYLE (DEFAULT / LIGHT MODE)
-   ========================================== */
 header nav a, .nav-link {
   color: #555555 !important;
   text-decoration: none !important;
@@ -1312,10 +1309,6 @@ header nav a:hover, header nav a.active,
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
 }
-
-/* ==========================================
-   2. DARK MODE ADAPTATION (AUTOMATIC)
-   ========================================== */
 
 /* Bersyon A: Kung ang ginagamit ng switch mo ay class na .dark o .dark-mode */
 .dark header nav a:hover, .dark header nav a.active,
@@ -1342,10 +1335,6 @@ header nav a:hover, header nav a.active,
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
 }
-
-/* ==========================================
-   CONTACT INFORMATION CONTAINER ONLY
-   ========================================== */
 
 /* 1. Ang mismong Glassmorphism Box/Card (Default: Light Mode) */
 .step-card {
@@ -1398,9 +1387,6 @@ header nav a:hover, header nav a.active,
   border-radius: 50%;
 }
 
-/* ==========================================
-   DARK MODE ADJUSTMENT VIA DATA-THEME
-   ========================================== */
 html[data-theme="dark"] .step-card {
   /* Nagiging maputing tint naman para lumitaw sa madilim mong background */
   background: rgba(255, 255, 255, 0.1); 
@@ -1473,7 +1459,7 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   object-fit: contain;
   object-position: center;
   display: block;
-  background: #111;
+  background: #383737;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -2146,4 +2132,75 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
     max-width: 100%;
     padding: 1rem;
   }
+/* Flex container to hold both columns side by side */
+.contact-layout-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch; /* Makes both columns equal height */
+  gap: 40px;            /* Adds a clean gap between the card and the map */
+  margin-top: 30px;
+  width: 100%;
+}
+
+/* Ensure the contact card scales cleanly */
+.contact-layout-grid .step-card {
+  flex: 1;
+  min-width: 320px;
+  margin: 0; /* Resets any unexpected outer margins */
+}
+
+/* Styling for the map container */
+.contact-map {
+  flex: 1.5; /* Gives the map slightly more horizontal space than the text card */
+  min-width: 320px;
+  min-height: 350px;
+  border-radius: 16px; /* Matches the rounded aesthetic of modern cards */
+  overflow: hidden;    /* Clips the iframe corners cleanly to match the border radius */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive adjustment for Mobile Devices */
+@media (max-width: 768px) {
+  .contact-layout-grid {
+    flex-direction: column; /* Stacks columns vertically on smaller screens */
+    gap: 20px;
+  }
+  
+  .contact-map {
+    min-height: 280px; /* Reduces height slightly on phones */
+  }
+}
+
+
+.features-grid {
+    display: grid;
+    /* This ensures exactly 3 columns on desktops */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Highlight the printer model in blue */
+.highlight-blue {
+    color: #007bff; /* Standard professional blue */
+    font-weight: bold;
+}
+
+.feature-item {
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+/* Make it responsive for mobile */
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr; /* Stack into 1 column on mobile */
+    }
+}
+
 }
