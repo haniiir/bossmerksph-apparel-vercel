@@ -2139,6 +2139,7 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
     max-width: 100%;
     padding: 1rem;
   }
+}
 /* Flex container to hold both columns side by side */
 .contact-layout-grid {
   display: flex;
@@ -2169,45 +2170,36 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
 
 /* Responsive adjustment for Mobile Devices */
 @media (max-width: 768px) {
-  .contact-layout-grid {
-    flex-direction: column; /* Stacks columns vertically on smaller screens */
-    gap: 20px;
-  }
-  
-  .contact-map {
-    min-height: 280px; /* Reduces height slightly on phones */
-  }
-}
-
-
-.features-grid {
-    display: grid;
-    /* This ensures exactly 3 columns on desktops */
-    grid-template-columns: repeat(3, 1fr); 
-    gap: 30px;
-    margin-top: 40px;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Highlight the printer model in blue */
-.highlight-blue {
-    color: #007bff; /* Standard professional blue */
-    font-weight: bold;
-}
-
-.feature-item {
-    padding: 20px;
-    border: 1px solid #333;
-    border-radius: 8px;
-}
-
-/* Make it responsive for mobile */
-@media (max-width: 768px) {
-    .features-grid {
-        grid-template-columns: 1fr; /* Stack into 1 column on mobile */
+    .contact-layout-grid {
+        flex-direction: column; /* Stacks columns vertically on smaller screens */
+        gap: 20px;
     }
 }
 
+.contact-map {
+    min-height: 280px; /* Reduces height slightly on phones */
+}
+
+.features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* This forces 3 equal columns */
+      gap: 30px; /* Space between your feature items */
+}
+
+  /* Highlight the printer model in blue */
+.highlight-blue {
+      color: #007bff; /* Standard professional blue */
+      font-weight: bold;
+}
+
+.feature-item {
+      padding: 20px;
+      border: 1px solid #333;
+      border-radius: 8px;
+}
+ /* Make it responsive for mobile */
+@media (max-width: 768px){
+  .features-grid {
+      grid-template-columns: 1fr; /* Stack into 1 column on mobile */
+  }
 }
