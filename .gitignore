@@ -12,3 +12,5 @@ mobile_app/plugins/
 *.aab
 .gradle/
 local.properties
+
+bossmerksph_apparel/php/uploads/
