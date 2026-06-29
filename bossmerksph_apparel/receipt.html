@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Bossmerksph Apparel | Order Receipt</title>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <main class="receipt-page">
+    <section class="receipt-toolbar no-print">
+      <a class="btn btn-outline" href="quick.html">← Back to Order Form</a>
+      <button class="btn btn-solid" type="button" id="printReceiptBtn">Print / Save as PDF</button>
+    </section>
+
+    <section class="receipt-paper" id="receiptPaper">
+      <header class="receipt-header">
+        <div class="receipt-brand">
+          <img src="assets/brand-logo.png" alt="Bossmerksph Apparel Logo" />
+          <div>
+            <h1>Bossmerksph Apparel</h1>
+            <p>Full Sublimation Services</p>
+          </div>
+        </div>
+
+        <div class="receipt-meta">
+          <h2>Order Receipt</h2>
+          <p id="receiptCode">ORDER-00000</p>
+          <p id="receiptDate"></p>
+        </div>
+      </header>
+
+      <div class="receipt-status">
+        <span>Payment Status: <strong>Unpaid</strong></span>
+        <span>Production Status: <strong>Pending</strong></span>
+      </div>
+
+      <section class="receipt-grid">
+        <div class="receipt-box">
+          <h3>Client Information</h3>
+          <p><strong>Name:</strong> <span id="clientNameText"></span></p>
+          <p><strong>Contact:</strong> <span id="contactText"></span></p>
+          <p><strong>Email:</strong> <span id="emailText"></span></p>
+          <p><strong>Team / Organization:</strong> <span id="teamText"></span></p>
+          <p><strong>Address:</strong> <span id="addressText"></span></p>
+        </div>
+
+        <div class="receipt-box">
+          <h3>Order Details</h3>
+          <p><strong>Product:</strong> <span id="productText"></span></p>
+          <p><strong>Fabric:</strong> <span id="fabricText"></span></p>
+          <p><strong>Style:</strong> <span id="styleText"></span></p>
+          <p><strong>Quantity:</strong> <span id="quantityText"></span></p>
+          <p><strong>Target Date:</strong> <span id="targetDateText"></span></p>
+        </div>
+      </section>
+
+      <section class="receipt-box">
+        <h3>Customization Details</h3>
+        <p><strong>Gender:</strong> <span id="genderText"></span></p>
+        <p><strong>Order Composition:</strong> <span id="compositionText"></span></p>
+        <p><strong>Neckline:</strong> <span id="necklineText"></span></p>
+        <p><strong>Back Cut:</strong> <span id="backCutText"></span></p>
+        <p><strong>Linings:</strong> <span id="liningsText"></span></p>
+        <p><strong>Side Panel:</strong> <span id="sidePanelText"></span></p>
+        <p><strong>Pattern:</strong> <span id="patternText"></span></p>
+      </section>
+
+      <section class="receipt-box">
+        <h3>Player List</h3>
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Surname</th>
+              <th>Number</th>
+              <th>Size</th>
+              <th>Gender</th>
+            </tr>
+          </thead>
+          <tbody id="receiptPlayers"></tbody>
+        </table>
+      </section>
+
+      <section class="receipt-box">
+        <h3>Design Instructions</h3>
+        <p id="instructionsText"></p>
+      </section>
+
+      <section class="receipt-total">
+        <div>
+          <p>Quoted Price</p>
+          <strong>For quotation</strong>
+        </div>
+      </section>
+
+      <footer class="receipt-footer">
+        <p>
+          This document confirms that an order request was submitted to Bossmerksph Apparel.
+          Final price, production timeline, and artwork approval are subject to confirmation.
+        </p>
+        <p>Contact: 0951-177-9005 / 0977-313-7040</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/receipt.js"></script>
+</body>
+</html>

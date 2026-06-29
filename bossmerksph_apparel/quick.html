@@ -3,10 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bossmerksph Apparel | Full Sublimation Services</title>
-  <meta name="description" content="Bossmerksph Apparel custom sublimation website for jerseys, polos, shirts, jackets, merchandise, mockup requests, and quotations." />
+
+  <title>Bossmerksph Apparel | Order Form</title>
+
+  <meta
+    name="description"
+    content="Bossmerksph Apparel order form for jerseys, shirts, polos, DTF, and custom sublimation apparel."
+  />
+
   <link rel="stylesheet" href="css/styles.css" />
-</head>	
+</head>
+
 <body>
   <header class="site-header">
     <div class="container nav">
@@ -17,8 +24,8 @@
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html">Home</a>
-		    <a href="design.html">Design Studio</a>
-		    <a href="sample.html">Sample</a>
+        <a href="design.html">Design Studio</a>
+        <a href="sample.html">Sample</a>
         <a href="process.html">Process</a>
         <a href="quick.html">Quote</a>
         <a href="contact.html">Contact</a>
@@ -34,50 +41,285 @@
       <button class="menu-toggle" data-menu-toggle aria-label="Open menu">☰</button>
     </div>
   </header>
+
   <main>
-    <section class="section quote-section" id="quote">
-      <div class="container quote-grid">
-        <div>
-          <p class="section-kicker">Quick Quote</p>
-          <h2>Estimate the starting project range.</h2>
-          <p>This frontend estimator can later be connected to MySQL so every quote request appears in the admin dashboard.</p>
-          <div id="quoteResult" class="form-message"></div>
+    <section class="section order-section">
+      <div class="container order-shell">
+        <div class="section-title-row">
+          <div>
+            <p class="section-kicker">Order & Quotation</p>
+            <h2>Submit your apparel order details.</h2>
+            <p>
+              Fill out the form below. This page will generate a clean order request that can be copied,
+              downloaded, and manually sent to Bossmerksph Apparel.
+            </p>
+          </div>
         </div>
-        <form class="quote-form" id="quoteForm">
-          <label class="form-field">
-            <span>Product</span>
-            <select class="select" id="quoteProduct" name="quoteProduct">
-              <option>Basketball Jerseys</option>
-              <option>Volleyball Jerseys</option>
-              <option>Round Neck Shirts</option>
-              <option>Polo Shirts</option>
-              <option>Jackets & Hoodies</option>
-              <option>Custom Merchandise</option>
-            </select>
-          </label>
-          <label class="form-field">
-            <span>Quantity</span>
-            <input class="input" id="quantity" name="quantity" type="number" min="1" value="12" />
-          </label>
-          <label class="form-field">
-            <span>Target Deadline</span>
-            <input class="input" id="deadline" name="deadline" type="date" />
-          </label>
-          <button class="btn btn-solid full" type="submit">Compute Estimate</button>
-        </form>
+
+        <div class="order-layout">
+          <form class="order-form" id="orderForm">
+            <div class="form-card">
+              <h3>Client Information</h3>
+
+              <div class="order-grid-2">
+                <label class="form-field">
+                  <span>Full Name</span>
+                  <input class="input" id="clientName" type="text" placeholder="Client full name" required />
+                </label>
+
+                <label class="form-field">
+                  <span>Contact Number</span>
+                  <input class="input" id="contactNumber" type="tel" placeholder="09XXXXXXXXX" required />
+                </label>
+              </div>
+
+              <div class="order-grid-2">
+                <label class="form-field">
+                  <span>Email Address</span>
+                  <input class="input" id="emailAddress" type="email" placeholder="client@email.com" />
+                </label>
+
+                <label class="form-field">
+                  <span>Team / Organization</span>
+                  <input class="input" id="teamName" type="text" placeholder="Team or organization name" required />
+                </label>
+              </div>
+
+              <label class="form-field">
+                <span>Delivery / Pickup Address</span>
+                <textarea class="textarea" id="deliveryAddress" placeholder="Complete address or pickup instruction"></textarea>
+              </label>
+            </div>
+
+            <div class="form-card">
+              <h3>Product Details</h3>
+
+              <div class="order-grid-2">
+                <label class="form-field">
+                  <span>Product Section</span>
+                  <select class="select" id="productSection" required>
+                    <option value="basketball">Basketball Jerseys</option>
+                    <option value="warmer">Warmer Jersey w/ Hoodie</option>
+                    <option value="tshirt">T-Shirt</option>
+                    <option value="polo">Polo Shirt</option>
+                    <option value="dtf">Direct-to-Film Merchandise</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>Product Type</span>
+                  <select class="select" id="productType" required></select>
+                </label>
+              </div>
+
+              <div class="order-grid-2">
+                <label class="form-field">
+                  <span>Fabric Type</span>
+                  <select class="select" id="fabricType"></select>
+                </label>
+
+                <label class="form-field">
+                  <span>Style</span>
+                  <select class="select" id="styleType"></select>
+                </label>
+              </div>
+
+              <div class="order-grid-2">
+                <label class="form-field">
+                  <span>Gender</span>
+                  <select class="select" id="gender">
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Unisex</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>Order Composition</span>
+                  <select class="select" id="orderComposition">
+                    <option>Full set</option>
+                    <option>Upper only</option>
+                    <option>Lower only</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="order-grid-2">
+                <label class="form-field">
+                  <span>Neckline</span>
+                  <select class="select" id="neckline">
+                    <option>Roundneck</option>
+                    <option>V-Neck</option>
+                    <option>N/A</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>Back Cut</span>
+                  <select class="select" id="backCut">
+                    <option>Normal Cut</option>
+                    <option>NBA Cut (+50)</option>
+                    <option>N/A</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="order-grid-2">
+                <label class="form-field">
+                  <span>Linings</span>
+                  <select class="select" id="linings">
+                    <option>Plain Ribbing</option>
+                    <option>Striped Ribbing</option>
+                    <option>Double-Striped Ribbing</option>
+                    <option>N/A</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>Side Panel Style</span>
+                  <select class="select" id="sidePanel">
+                    <option>Plain</option>
+                    <option>Pattern Matching</option>
+                    <option>Straight Block</option>
+                    <option>Flared Wedge</option>
+                    <option>Contour Wave</option>
+                    <option>Truncated Panel</option>
+                    <option>N/A</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="form-field">
+                <span>Pattern Selection</span>
+                <select class="select" id="patternSelection">
+                  <option>Plain</option>
+                  <option>Geometric</option>
+                  <option>Abstract / Fluid</option>
+                  <option>Gradient</option>
+                  <option>Thematic Patterns</option>
+                  <option>Custom uploaded reference</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-card">
+              <h3>Quantity, Sizes, and Personalization</h3>
+
+              <div class="order-grid-2">
+                <label class="form-field">
+                  <span>Total Quantity</span>
+                  <input class="input" id="quantity" type="number" min="1" value="5" required />
+                </label>
+
+                <label class="form-field">
+                  <span>Default Size</span>
+                  <select class="select" id="defaultSize">
+                    <option>XS</option>
+                    <option>S</option>
+                    <option selected>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>2XL</option>
+                    <option>3XL</option>
+                    <option>4XL</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="freebie-alert" id="freebieNotice" hidden></div>
+
+              <div class="roster-head">
+                <div>
+                  <h4>Player List</h4>
+                  <p>Add surname, number, size, and gender for each player.</p>
+                </div>
+
+                <button class="btn btn-outline" id="addPlayerBtn" type="button">+ Add Player</button>
+              </div>
+
+              <div class="roster-table-wrap">
+                <table class="roster-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Surname</th>
+                      <th>Number</th>
+                      <th>Size</th>
+                      <th>Gender</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="playerRows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <h3>Design Reference</h3>
+
+              <label class="form-field">
+                <span>Upload Design Reference</span>
+                <input class="input" id="designReference" type="file" accept="image/*,.pdf" />
+                <small>This roundabout version records the filename only. Send the file separately through Messenger/email.</small>
+              </label>
+
+              <label class="form-field">
+                <span>Design Instructions</span>
+                <textarea
+                  class="textarea"
+                  id="designInstructions"
+                  placeholder="Describe colors, logo placement, pattern, typography, and other design instructions."
+                ></textarea>
+              </label>
+
+              <label class="form-field">
+                <span>Target Date</span>
+                <input class="input" id="targetDate" type="date" />
+              </label>
+
+              <div class="form-actions">
+                <button class="btn btn-solid" id="generateOrderBtn" type="submit">Submit Order</button>
+                <button class="btn btn-outline" id="viewReceiptBtn" type="button" hidden>View Receipt</button>
+                <button class="btn btn-outline" id="copyOrderBtn" type="button">Copy Order Details</button>
+                <button class="btn btn-outline" id="downloadOrderBtn" type="button">Download TXT</button>
+                <button class="btn btn-outline" id="resetOrderBtn" type="button">Reset</button>
+              </div>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+
+          <aside class="order-summary-panel">
+            <div class="summary-sticky">
+              <p class="section-kicker">Live Summary</p>
+              <h3>Order Preview</h3>
+
+              <div class="summary-list" id="orderSummary"></div>
+
+              <label class="form-field output-field">
+                <span>Generated Order Request</span>
+                <textarea class="textarea order-output" id="orderOutput" readonly placeholder="Generated order details will appear here."></textarea>
+              </label>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
+
   <footer class="footer">
     <div class="container footer-content">
       <a class="brand-lockup" href="index.html">
         <img class="brand-mark" src="assets/brand-logo.png" alt="Bossmerksph Apparel bulldog logo" />
         <span class="brand-type">Bossmerksph <small>Apparel</small></span>
       </a>
+
       <p>© <span data-year></span> Bossmerksph Apparel. Full Sublimation Services.</p>
       <p>Contact: 0951-177-9005 / 0977-313-7040</p>
     </div>
   </footer>
+
   <script src="js/main.js"></script>
+  <script src="js/order-form.js"></script>
 </body>
 </html>

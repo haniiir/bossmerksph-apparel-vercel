@@ -3,10 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bossmerksph Apparel | Full Sublimation Services</title>
-  <meta name="description" content="Bossmerksph Apparel custom sublimation website for jerseys, polos, shirts, jackets, merchandise, mockup requests, and quotations." />
+
+  <title>Bossmerksph Apparel | Design Studio</title>
+
+  <meta
+    name="description"
+    content="Bossmerksph Apparel custom sublimation design studio for jerseys, polos, shirts, jackets, merchandise, mockup requests, and quotations."
+  />
+
   <link rel="stylesheet" href="css/styles.css" />
-</head>	
+</head>
+
 <body>
   <header class="site-header">
     <div class="container nav">
@@ -17,8 +24,8 @@
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html">Home</a>
-		    <a href="design.html">Design Studio</a>
-		    <a href="sample.html">Sample</a>
+        <a href="design.html">Design Studio</a>
+        <a href="sample.html">Sample</a>
         <a href="process.html">Process</a>
         <a href="quick.html">Quote</a>
         <a href="contact.html">Contact</a>
@@ -34,6 +41,7 @@
       <button class="menu-toggle" data-menu-toggle aria-label="Open menu">☰</button>
     </div>
   </header>
+
   <main>
     <section class="section" id="studio">
       <div class="container studio-shell">
@@ -41,11 +49,15 @@
           <div>
             <p class="section-kicker">Design Studio</p>
             <h2>Create a client-ready apparel brief.</h2>
-            <p>This studio changes the mockup preview based on the selected product, fabric, style, colors, and name or number. The AI generator can be connected later through an API.</p>
+            <p>
+              This studio changes the mockup preview based on the selected product, fabric,
+              style, colors, pattern, side panels, and personalization details.
+            </p>
           </div>
+
           <div class="studio-actions">
-            <button class="btn btn-outline" type="button">▣ Start from Template</button>
-            <button class="btn btn-outline" type="button">▱ Save Design</button>
+            <button class="btn btn-outline" type="button" id="templateBtn">▣ Start from Template</button>
+            <button class="btn btn-outline" type="button" id="saveDesignBtn">▱ Save Design</button>
           </div>
         </div>
 
@@ -55,6 +67,9 @@
               <span>Jersey Section</span>
               <select class="select" id="sectionType">
                 <option value="basketball">Basketball Jerseys</option>
+                <option value="warmer">Warmer Jersey w/ Hoodie</option>
+                <option value="tshirt">T-Shirt</option>
+                <option value="polo">Polo Shirt</option>
               </select>
             </label>
 
@@ -71,47 +86,55 @@
               <select class="select" id="fabricType">
                 <option>US Polydex (220 GSM)</option>
                 <option>US Polydex (200 GSM)</option>
+                <option>US Polydex (160 GSM)</option>
                 <option>Aircool</option>
                 <option>Semi-Aircool</option>
+                <option>Dri-Fit</option>
               </select>
             </label>
 
-            <label class="form-field">
-              <span>Jersey Style</span>
-              <select class="select" id="styleDirection">
-                <option>Sando</option>
-                <option>Short Sleeves</option>
-              </select>
-            </label>
-            
-            <label class="form-field">
-              <span>Neckline</span>
-              <select class="select" id="neckDirection">
-                <option>Roundneck</option>
-                <option>V-Neck</option>
-              </select>
-            </label>
+            <div class="field-row">
+              <label class="form-field">
+                <span>Jersey Style</span>
+                <select class="select" id="styleDirection">
+                  <option>Sando</option>
+                  <option>Short Sleeves</option>
+                  <option>Long Sleeves</option>
+                  <option>Hoodie</option>
+                </select>
+              </label>
 
-            <label class="form-field">
-              <span>Back Cut</span>
-              <select class="select" id="backDirection">
-                <option>Normal Cut</option>
-                <option>NBA Cut (+50)</option>
-              </select>
-            </label>
+              <label class="form-field">
+                <span>Neckline</span>
+                <select class="select" id="neckDirection">
+                  <option>Roundneck</option>
+                  <option>V-Neck</option>
+                </select>
+              </label>
+            </div>
 
-            <label class="form-field">
-              <span>Linings</span>
-              <select class="select" id=liningDirection">
-                <option>Plain Ribbing</option>
-                <option>Striped Ribbing</option>
-                <option>Double-Striped Ribbing</option>
-              </select>
-            </label>
-            
+            <div class="field-row">
+              <label class="form-field">
+                <span>Back Cut</span>
+                <select class="select" id="backDirection">
+                  <option>Normal Cut</option>
+                  <option>NBA Cut (+50)</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Linings</span>
+                <select class="select" id="liningDirection">
+                  <option>Plain Ribbing</option>
+                  <option>Striped Ribbing</option>
+                  <option>Double-Striped Ribbing</option>
+                </select>
+              </label>
+            </div>
+
             <label class="form-field">
               <span>Side Panel Style</span>
-              <select class="select" id=sideDirection">
+              <select class="select" id="sidePanelDirection">
                 <option>Plain</option>
                 <option>Pattern Matching</option>
                 <option>Straight Block</option>
@@ -123,63 +146,124 @@
 
             <label class="form-field">
               <span>Pattern Selection</span>
-              <select class="select" id=sideDirection">
+              <select class="select" id="patternDirection">
                 <option>Plain</option>
                 <option>Geometric</option>
-                <option>Abstract</option>
+                <option>Abstract / Fluid</option>
                 <option>Gradient</option>
                 <option>Thematic Patterns</option>
               </select>
             </label>
 
             <div class="form-field">
-              <span>Color<small>Live preview</small></span>
+              <span>Color <small>Live preview</small></span>
               <div class="color-palette">
                 <input type="color" id="primaryColor" value="#0d0d0d" aria-label="Primary color" />
                 <input type="color" id="secondaryColor" value="#f2f2f2" aria-label="Secondary color" />
-                <input type="color" id="accentColor" value="#777777" aria-label="Accent color" />
+                <input type="color" id="accentColor" value="#7b35ff" aria-label="Accent color" />
                 <span class="swatch-preview" data-swatch-preview></span>
               </div>
             </div>
 
-            <label class="form-field">
-              <span>Name, Number, or Text</span>
-              <input class="input" id="printText" value="24" maxlength="18" />
-            </label>
+            <div class="field-row">
+              <label class="form-field">
+                <span>Team / Brand Name</span>
+                <input class="input" id="teamText" value="BOSSMERKSPH" maxlength="18" />
+              </label>
+
+              <label class="form-field">
+                <span>Surname</span>
+                <input class="input" id="surnameText" value="PLAYER" maxlength="14" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="form-field">
+                <span>Number</span>
+                <input class="input" id="printText" value="24" maxlength="3" inputmode="numeric" />
+              </label>
+
+              <label class="form-field">
+                <span>Quantity</span>
+                <input class="input" id="quantityInput" type="number" min="1" value="12" />
+              </label>
+            </div>
 
             <label class="form-field">
               <span>Design Brief <small>optional</small></span>
-              <textarea class="textarea" id="designBrief" placeholder="Example: Black and white bulldog-inspired jersey, aggressive typography, team name at front, number at back, gray side panels..."></textarea>
+              <textarea
+                class="textarea"
+                id="designBrief"
+                placeholder="Example: Black and purple bulldog-inspired jersey, aggressive typography, team name at front, number at back, gray side panels..."
+              ></textarea>
             </label>
 
-            <button class="btn btn-solid full" type="button" id="generatePromptBtn">Generate AI Mockup Prompt</button>
-            <div class="prompt-box" id="generatedPrompt">Your AI-ready prompt will appear here.</div>
+            <button class="btn btn-solid full" type="button" id="generatePromptBtn">
+              Generate AI Mockup Prompt
+            </button>
+
+            <div class="prompt-box" id="generatedPrompt">
+              Your AI-ready prompt will appear here.
+            </div>
           </form>
 
           <div class="preview-panel">
-            <img src="..\bossmerksph_apparel\assets\brand-logo.png">
             <div class="preview-label">
-              <span>Live Mockup Preview</span>
-              <strong data-preview-title>Basketball Jerseys / Modern Streetwear</strong>
+              <div>
+                <span>Live Mockup Preview</span>
+                <strong data-preview-title>Basketball Jerseys / Sando</strong>
+              </div>
+              <div class="preview-badge" id="previewBadge">Front + Back + Lower</div>
             </div>
+
             <div class="jersey-preview-card">
               <div class="mockup-stage" id="mockupStage" aria-live="polite"></div>
             </div>
+
+            <div class="mockup-summary">
+              <div class="summary-box">
+                <span>Product</span>
+                <strong id="summaryProduct">Basketball Jerseys</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Fabric</span>
+                <strong id="summaryFabric">US Polydex (220 GSM)</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Style</span>
+                <strong id="summaryStyle">Sando</strong>
+              </div>
+
+              <div class="summary-box">
+                <span>Pattern</span>
+                <strong id="summaryPattern">Plain</strong>
+              </div>
+            </div>
+
+            <p class="studio-note">
+              Preview is a dynamic web mockup for client briefing. Final production artwork may still be adjusted by the design team.
+            </p>
           </div>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="footer">
     <div class="container footer-content">
       <a class="brand-lockup" href="index.html">
         <img class="brand-mark" src="assets/brand-logo.png" alt="Bossmerksph Apparel bulldog logo" />
         <span class="brand-type">Bossmerksph <small>Apparel</small></span>
       </a>
+
       <p>© <span data-year></span> Bossmerksph Apparel. Full Sublimation Services.</p>
       <p>Contact: 0951-177-9005 / 0977-313-7040</p>
     </div>
   </footer>
+
   <script src="js/main.js"></script>
+  <script src="js/design-studio.js"></script>
 </body>
 </html>
