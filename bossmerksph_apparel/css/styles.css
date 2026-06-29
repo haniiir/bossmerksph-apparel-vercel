@@ -1485,3 +1485,33 @@ html[data-theme="dark"] .step-card p .material-symbols-outlined {
   background: #111;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
+
+.features-grid {
+    display: grid;
+    /* This ensures exactly 3 columns on desktops */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Highlight the printer model in blue */
+.highlight-blue {
+    color: #007bff; /* Standard professional blue */
+    font-weight: bold;
+}
+
+.feature-item {
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+/* Make it responsive for mobile */
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr; /* Stack into 1 column on mobile */
+    }
+}
