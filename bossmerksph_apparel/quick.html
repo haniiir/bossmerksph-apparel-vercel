@@ -58,6 +58,11 @@
 
         <div class="order-layout">
           <form class="order-form" id="orderForm">
+              <input type="hidden" id="designRequestId" name="design_request_id" />
+              <input type="hidden" id="designRequestCode" name="design_request_code" />
+              <div class="linked-design-notice" id="linkedDesignNotice" hidden>
+                This quote is linked to <strong id="linkedDesignCode">a submitted design</strong>.
+              </div>
             <div class="form-card">
               <h3>Client Information</h3>
 
@@ -246,6 +251,7 @@
                       <th>Number</th>
                       <th>Size</th>
                       <th>Gender</th>
+                      <div id="playersContainer" class="players-container"></div>
                       <th></th>
                     </tr>
                   </thead>
@@ -326,6 +332,6 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/order-form.js"></script>
+  <script src="js/order-form.js?v=3"></script>
 </body>
 </html>

@@ -55,8 +55,12 @@
             </p>
           </div>
           <div class="studio-actions">
-            <button class="btn btn-outline" type="button">▣ Start from Template</button>
-            <button class="btn btn-outline" type="button">▱ Save Design</button>
+            <button class="btn btn-solid" type="button" id="submitDesignBtn">
+              Submit Design
+            </button>
+          </div>
+          <div class="design-submit-status" id="designSubmitStatus" role="status" aria-live="polite">
+            Fill out the design form, then click Submit Design.
           </div>
         </div>
 
@@ -196,14 +200,6 @@
                 placeholder="Example: Black and purple bulldog-inspired jersey, aggressive typography, team name at front, number at back, gray side panels..."
               ></textarea>
             </label>
-
-            <button class="btn btn-solid full" type="button" id="generatePromptBtn">
-              Generate AI Mockup Prompt
-            </button>
-
-            <div class="prompt-box" id="generatedPrompt">
-              Your AI-ready prompt will appear here.
-            </div>
           </form>
 
           <div class="preview-panel">
@@ -263,5 +259,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/design-studio.js"></script>
+  <script src="js/design-submit.js?v=4"></script>
 </body>
 </html>

@@ -14,3 +14,14 @@ mobile_app/plugins/
 local.properties
 
 bossmerksph_apparel/php/uploads/
+
+bossmerksph_apparel/php/openai_config.php
+bossmerksph_apparel/php/uploads/
+mobile_app/node_modules/
+mobile_app/platforms/
+mobile_app/plugins/
+mobile_app/*.apk
+*.apk
+*.aab
+.gradle/
+local.properties
