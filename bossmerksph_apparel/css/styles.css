@@ -43,6 +43,8 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
@@ -52,6 +54,10 @@ body {
     var(--page);
   font-family: var(--body-font);
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main {
+  flex: 1;
 }
 
 body::selection {
@@ -755,6 +761,7 @@ html[data-theme="light"] .hero-bg {
 }
 
 .footer {
+
   border-top: 1px solid var(--line);
   padding: 28px 0;
   background: var(--surface);
