@@ -228,9 +228,6 @@
           </div>
 
           <div class="form-sheet-meta">
-            <span><b>STYLE:</b> ${safeText(data.jerseyStyle)}</span>
-            <span><b>FABRIC:</b> ${safeText(data.fabricType)}</span>
-            <span><b>PRODUCT:</b> ${safeText(data.section)}</span>
           </div>
         </div>
 
